@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GenZ Dev – App-Entwicklung, KI-Beratung &amp; Webseiten aus München</title>
-  <meta name="description" content="GenZ Dev aus München: mobile Apps für iOS und Android, KI-Beratung, Webseiten inklusive Hosting und Pflege sowie Game Development. Klare Preise, ein fester Ansprechpartner.">
+  <meta name="description" content="GenZ Dev aus München: mobile Apps für iOS und Android, KI-Beratung, Webseiten inklusive Hosting und Pflege. Klare Preise, ein fester Ansprechpartner.">
   <meta name="theme-color" content="#0e1218">
   <link rel="canonical" href="https://genz-dev.com/">
   <link rel="alternate" hreflang="de" href="https://genz-dev.com/">
@@ -26,7 +26,7 @@
   <script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("motion")</script>
   <script src="main.js" defer></script>
 </head>
-<body>
+<body class="theme-dark">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
   <header class="site-header theme-dark" data-header>
@@ -45,8 +45,8 @@
           <li><a href="#leistungen">Leistungen</a></li>
           <li><a href="#service">Rundum-Service</a></li>
           <li><a href="#projekte">Projekte</a></li>
-          <li><a href="#preise">Preise</a></li>
-          <li class="nav-cta"><a class="btn btn-primary btn-sm" href="#kontakt">Projekt anfragen</a></li>
+          <li><a href="#ueber-mich">Über mich</a></li>
+          <li class="nav-cta"><a class="btn btn-primary btn-sm" href="https://calendar.app.google/Z7TmDE9m3mkNC59m9" rel="noopener" target="_blank">Erstgespräch buchen<span class="sr-only"> (öffnet in neuem Tab)</span></a></li>
         </ul>
       </nav>
 
@@ -59,87 +59,110 @@
 
   <main id="main">
 
-    <!-- 1 · Hero -->
-    <section class="hero theme-dark" id="top">
-      <div class="container hero-center">
-        <p class="eyebrow hero-in" style="--i:0">Apps, KI und Web aus München</p>
-        <h1 class="hero-in" style="--i:1">Apps und KI, die Ihrem Geschäft Arbeit abnehmen.</h1>
-        <p class="lead hero-in" style="--i:2">Mobile Apps, KI-Lösungen und Webseiten. Ein Ansprechpartner, feste Preise.</p>
-        <div class="hero-actions hero-in" style="--i:3">
-          <a class="btn btn-primary" href="#kontakt">Projekt anfragen</a>
-          <a class="btn btn-ghost" href="#leistungen">Leistungen ansehen</a>
-        </div>
-        <ul class="hero-facts hero-in" style="--i:4" aria-label="Auf einen Blick">
-          <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7"/></svg>Festpreis vor Projektstart</li>
-          <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7"/></svg>DSGVO-konform, Server in Deutschland</li>
-          <li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="m5 10.5 3 3 7-7"/></svg>Kein Lock-in</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 1b · App-Showcase: Das Smartphone dreht sich beim Scrollen nach vorn,
-         dann geht der Bildschirm an und die App läuft.
-         Ohne JS oder mit reduzierter Bewegung steht es direkt im Endzustand. -->
-    <section class="showcase theme-dark" aria-labelledby="showcase-title" data-showcase>
-      <div class="showcase-sticky">
-        <div class="container showcase-grid">
-          <div class="showcase-copy">
-            <p class="eyebrow">App-Entwicklung</p>
-            <h2 id="showcase-title">Von der Idee bis in den App Store.</h2>
-            <ol class="showcase-steps">
-              <li class="is-active" data-step>
-                <span class="showcase-num" aria-hidden="true">01</span>
-                <div><h3>Idee schärfen</h3><p>Wir legen fest, was die erste Version können muss und was warten kann.</p></div>
-              </li>
-              <li data-step>
-                <span class="showcase-num" aria-hidden="true">02</span>
-                <div><h3>Design und Entwicklung</h3><p>Eine Codebasis für iOS und Android. Sie testen früh auf Ihrem eigenen Handy.</p></div>
-              </li>
-              <li data-step>
-                <span class="showcase-num" aria-hidden="true">03</span>
-                <div><h3>Launch mit KI</h3><p>Veröffentlichung in beiden Stores, auf Wunsch mit KI-Funktionen, bei denen Ihre Daten geschützt bleiben.</p></div>
-              </li>
-            </ol>
+    <!-- 1 · Hero: kurze Überschrift, darunter groß Laptop und Handy.
+         Laptop: Webseite baut sich auf. Handy: dieselbe Seite mobil, dann App, dann KI.
+         Das passende Wort in der Überschrift leuchtet mit. -->
+    <section class="hero hero-stack theme-dark" id="top" data-showcase>
+      <div class="container">
+        <div class="hero-copy">
+          <h1 class="hero-punch hero-in" style="--i:0"><span class="hero-l1"><span class="hw" data-word="0">Webseite.</span> <span class="hw" data-word="1">App.</span> <span class="hw" data-word="2">KI.</span></span><br><span class="hero-punch-2">Alles aus einer Hand.</span></h1>
+          <p class="lead hero-sub hero-in" style="--i:1">Ich baue Webseiten und Apps für Unternehmen und automatisiere mit KI, was Sie im Alltag Zeit kostet.</p>
+          <div class="hero-actions hero-in" style="--i:2">
+            <a class="btn btn-primary" href="https://calendar.app.google/Z7TmDE9m3mkNC59m9" rel="noopener" target="_blank">Erstgespräch buchen<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+            <a class="btn btn-ghost" href="#leistungen">Leistungen ansehen</a>
           </div>
+          <p class="hero-person hero-in" style="--i:3"><img src="assets/portrait-112.webp" width="40" height="40" alt=""><span>Ihr Ansprechpartner: <strong>Saša aus München</strong><small>Erstgespräch kostenlos · Festpreis</small></span></p>
+        </div>
 
-          <div class="device-stage" aria-hidden="true">
-            <div class="device-glow" data-glow></div>
-            <div class="device" data-device>
-              <!-- dünne Schichten hinter der Front ergeben die sichtbare Gehäusekante -->
-              <div class="device-edge" style="--z:1"></div>
-              <div class="device-edge" style="--z:2"></div>
-              <div class="device-edge" style="--z:3"></div>
-              <div class="device-edge" style="--z:4"></div>
-              <div class="device-edge" style="--z:5"></div>
-              <div class="device-edge" style="--z:6"></div>
-              <div class="device-edge" style="--z:7"></div>
-              <div class="device-edge" style="--z:8"></div>
-              <div class="device-front">
-                <div class="device-screen">
-                  <div class="screen-ui" data-screen>
-                    <div class="screen-status"><span>9:41</span><span class="screen-icons"><i></i><i></i><i></i></span></div>
-                    <div class="screen-head">
-                      <span class="screen-avatar">L</span>
-                      <div><strong>Salon Lina</strong><small>Termin-Assistent</small></div>
-                    </div>
-                    <div class="screen-chat">
-                      <p class="bubble bubble-me" data-bubble>Hast du morgen Vormittag etwas frei?</p>
-                      <p class="bubble bubble-ai" data-bubble>Ja, um 9:30 oder 11:00 Uhr. Soll ich 9:30 reservieren?</p>
-                      <p class="bubble bubble-me" data-bubble>9:30 passt, danke!</p>
-                      <div class="bubble-card" data-bubble>
-                        <span class="bubble-check"></span>
-                        <div><strong>Termin bestätigt</strong><small>Mi., 9:30 Uhr · Haarschnitt</small></div>
-                      </div>
-                    </div>
-                    <div class="screen-input">Nachricht schreiben …</div>
+        <div class="devices hero-in" style="--i:4" data-stage>
+
+          <!-- Laptop: Webseite von Salon Lina (Beispiel) -->
+          <div class="device-pair">
+          <canvas class="wave" data-wave aria-hidden="true"></canvas>
+          <div class="laptop" aria-hidden="true">
+            <div class="laptop-screen">
+              <div class="site" data-site>
+                <div class="site-nav" data-step><b>Salon Lina</b><span class="site-links"><i></i><i></i><i></i></span><span class="site-cta">Termin buchen</span></div>
+                <div class="site-hero">
+                  <div class="site-copy">
+                    <p class="site-kicker" data-step style="--d:200ms">Friseur in München</p>
+                    <p class="site-title" data-step style="--d:350ms">Schöne Haare.<br>Ohne Wartezeit.</p>
+                    <div class="site-lines" data-step style="--d:550ms"><i></i><i></i></div>
+                    <span class="site-btn" data-step style="--d:750ms">Termin buchen<svg class="site-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z"/></svg></span>
                   </div>
-                  <img class="screen-boot" src="assets/logo-mark.svg" alt="" width="742" height="474" data-boot>
-                  <div class="screen-glass" data-glass></div>
+                  <div class="site-img" data-step style="--d:300ms"><span></span></div>
                 </div>
-                <div class="device-island"></div>
+                <div class="site-cards" data-step style="--d:950ms"><span></span><span></span><span></span></div>
+                <div class="scene-toast site-toast" data-step style="--d:2600ms"><span class="bubble-check"></span><div><strong>Webseite ist online</strong><small>schnell · sicher · DSGVO</small></div></div>
               </div>
             </div>
+            <img class="laptop-frame" src="assets/laptop-1774.webp" srcset="assets/laptop-900.webp 900w, assets/laptop-1774.webp 1774w" sizes="(max-width: 1100px) 92vw, 900px" alt="" width="1774" height="887">
           </div>
+
+          <!-- Handy -->
+          <div class="phone">
+            <div class="phone-screen" data-screen>
+
+              <!-- Szene 1 · dieselbe Webseite auf dem Handy -->
+              <div class="scene scene-web" data-scene="0" aria-hidden="true">
+                <div class="screen-status"><span>9:41</span><span class="screen-icons"><i></i><i></i><i></i></span></div>
+                <div class="web-bar" data-step style="--d:400ms"><svg viewBox="0 0 24 24"><rect x="6" y="10.5" width="12" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>salon-lina.de</div>
+                <div class="web-hero" data-step style="--d:650ms"><strong>Salon Lina</strong><small>Friseur in München</small></div>
+                <div class="web-lines" data-step style="--d:900ms"><i></i><i></i><i></i></div>
+                <div class="web-tiles" data-step style="--d:1100ms"><span></span><span></span><span></span></div>
+                <span class="web-btn" data-step style="--d:1300ms">Termin buchen</span>
+              </div>
+
+              <!-- Szene 2 · App: Termin im Chat buchen, hier kann man selbst tippen -->
+              <div class="scene scene-app" data-scene="1">
+                <div class="screen-status" aria-hidden="true"><span>9:41</span><span class="screen-icons"><i></i><i></i><i></i></span></div>
+                <div class="screen-head">
+                  <span class="screen-avatar" aria-hidden="true">L</span>
+                  <div><strong>Salon Lina</strong><small>App · Termine</small></div>
+                </div>
+                <div class="screen-chat" data-chat>
+                  <p class="bubble bubble-me" data-step style="--d:150ms">Hast du morgen Vormittag etwas frei?</p>
+                  <p class="bubble bubble-ai" data-step style="--d:850ms">Ja! Welche Uhrzeit passt dir?</p>
+                  <div class="screen-chips" data-step style="--d:1500ms" data-chips>
+                    <span class="screen-chip" data-time="9:30">9:30</span>
+                    <span class="screen-chip" data-time="11:00">11:00</span>
+                    <span class="screen-chip" data-time="14:15">14:15</span>
+                  </div>
+                  <p class="bubble bubble-me picked-only"><span data-time-out>9:30</span> passt, danke!</p>
+                  <div class="bubble-card picked-only" aria-live="polite">
+                    <span class="bubble-check"></span>
+                    <div><strong>Termin bestätigt</strong><small>Mi., <span data-time-out>9:30</span> Uhr · Haarschnitt</small></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Szene 3 · KI beantwortet nachts eine WhatsApp-Nachricht -->
+              <div class="scene scene-ki" data-scene="2" aria-hidden="true">
+                <div class="screen-status"><span>23:40</span><span class="screen-icons"><i></i><i></i><i></i></span></div>
+                <div class="screen-head">
+                  <span class="screen-avatar">L</span>
+                  <div><strong>Salon Lina</strong><small>WhatsApp · KI-Assistent</small></div>
+                </div>
+                <div class="screen-chat">
+                  <p class="bubble bubble-ai" data-step style="--d:200ms">Habt ihr Samstag offen?</p>
+                  <p class="ki-typing" data-step style="--d:900ms"><i></i><i></i><i></i></p>
+                  <p class="bubble bubble-me ki-reply" data-step style="--d:2000ms">Ja, 9 bis 14 Uhr. Soll ich dir 10:00 eintragen?<small>✦ automatisch von der KI</small></p>
+                  <p class="bubble bubble-ai" data-step style="--d:3000ms">Gerne!</p>
+                  <div class="scene-toast" data-step style="--d:3700ms"><span class="ki-clock"></span><div><strong>3 Std. pro Woche</strong><small>gespart, auch nachts</small></div></div>
+                </div>
+              </div>
+
+            </div>
+            <img class="phone-frame" src="assets/iphone-480.webp" srcset="assets/iphone-240.webp 240w, assets/iphone-480.webp 480w" sizes="(max-width: 639px) 33vw, 240px" alt="" width="887" height="1774">
+          </div>
+
+          </div>
+          <div class="scene-dots" role="group" aria-label="Demo wählen">
+            <button type="button" data-goto="0" aria-pressed="false" data-caption="Ihre Webseite: Kunden finden Sie und buchen direkt online.">Webseite</button>
+            <button type="button" data-goto="1" aria-pressed="true" data-caption="Ihre App: Termine per Tipp, ganz ohne Anruf.">App</button>
+            <button type="button" data-goto="2" aria-pressed="false" data-caption="Ihre KI: beantwortet Anfragen sofort, auch nachts.">KI</button>
+          </div>
+          <p class="scene-caption" data-caption>Ihre App: Termine per Tipp, ganz ohne Anruf.</p>
         </div>
       </div>
     </section>
@@ -149,11 +172,29 @@
       <div class="container">
         <header class="section-head">
           <p class="eyebrow">Leistungen</p>
-          <h2 id="leistungen-title">Vier Bereiche, ein Ansprechpartner.</h2>
+          <h2 id="leistungen-title">Das baue ich für Sie.</h2>
           <p class="muted">Für Handwerksbetriebe, Startups und größere Firmen. Auf Wunsch mit AVV nach DSGVO und festen Reaktionszeiten.</p>
         </header>
 
-        <div class="cards cards-4">
+        <div class="cards cards-3">
+          <article class="card">
+            <div class="card-art" aria-hidden="true">
+              <svg viewBox="0 0 240 120">
+                <rect class="art-panel" x="38" y="12" width="164" height="96" rx="8"/>
+                <path class="art-g" d="M38 27h164"/>
+                <circle class="art-gf" cx="48" cy="19.5" r="2.2"/><circle class="art-gf" cx="55" cy="19.5" r="2.2"/><circle class="art-gf" cx="62" cy="19.5" r="2.2"/>
+                <g class="a-up" style="--d:150ms"><rect class="art-soft" x="48" y="35" width="144" height="32" rx="5"/>
+                <rect class="art-af" x="58" y="43" width="62" height="6" rx="3"/>
+                <rect class="art-af art-dim" x="58" y="54" width="40" height="4" rx="2"/></g>
+                <rect class="art-af a-pop" style="--d:500ms" x="150" y="45" width="32" height="12" rx="6"/>
+                <g class="a-up" style="--d:650ms"><rect class="art-gf" x="48" y="74" width="44" height="24" rx="4"/></g>
+                <g class="a-up" style="--d:750ms"><rect class="art-gf" x="98" y="74" width="44" height="24" rx="4"/></g>
+                <g class="a-up" style="--d:850ms"><rect class="art-gf" x="148" y="74" width="44" height="24" rx="4"/></g>
+              </svg>
+            </div>
+            <h3 class="card-title"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>Webseiten</h3>
+            <a class="card-link" href="#kontakt" data-topic="web" data-hint="Was soll Ihre Webseite können? Gibt es schon eine?">Anfragen<span class="sr-only">: Webseiten</span><span aria-hidden="true"> →</span></a>
+          </article>
           <article class="card">
             <div class="card-art" aria-hidden="true">
               <svg viewBox="0 0 240 120">
@@ -175,7 +216,7 @@
               </svg>
             </div>
             <h3 class="card-title"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>Mobile Apps</h3>
-            <p>iOS und Android aus einer Codebasis, bis in den Store.</p>
+            <a class="card-link" href="#kontakt" data-topic="app" data-hint="Wofür soll die App da sein, und wer nutzt sie?">Anfragen<span class="sr-only">: Mobile Apps</span><span aria-hidden="true"> →</span></a>
           </article>
           <article class="card">
             <div class="card-art" aria-hidden="true">
@@ -191,41 +232,7 @@
               </svg>
             </div>
             <h3 class="card-title"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12h4"/></svg></span>KI-Beratung</h3>
-            <p>Wo KI Ihnen wirklich Arbeit abnimmt. Ehrlich bewertet.</p>
-          </article>
-          <article class="card">
-            <div class="card-art" aria-hidden="true">
-              <svg viewBox="0 0 240 120">
-                <rect class="art-panel" x="38" y="12" width="164" height="96" rx="8"/>
-                <path class="art-g" d="M38 27h164"/>
-                <circle class="art-gf" cx="48" cy="19.5" r="2.2"/><circle class="art-gf" cx="55" cy="19.5" r="2.2"/><circle class="art-gf" cx="62" cy="19.5" r="2.2"/>
-                <g class="a-up" style="--d:150ms"><rect class="art-soft" x="48" y="35" width="144" height="32" rx="5"/>
-                <rect class="art-af" x="58" y="43" width="62" height="6" rx="3"/>
-                <rect class="art-af art-dim" x="58" y="54" width="40" height="4" rx="2"/></g>
-                <rect class="art-af a-pop" style="--d:500ms" x="150" y="45" width="32" height="12" rx="6"/>
-                <g class="a-up" style="--d:650ms"><rect class="art-gf" x="48" y="74" width="44" height="24" rx="4"/></g>
-                <g class="a-up" style="--d:750ms"><rect class="art-gf" x="98" y="74" width="44" height="24" rx="4"/></g>
-                <g class="a-up" style="--d:850ms"><rect class="art-gf" x="148" y="74" width="44" height="24" rx="4"/></g>
-              </svg>
-            </div>
-            <h3 class="card-title"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>Webseiten</h3>
-            <p>Design, Hosting und Pflege, mit eigenen E-Mail-Postfächern.</p>
-          </article>
-          <article class="card">
-            <div class="card-art" aria-hidden="true">
-              <svg viewBox="0 0 240 120">
-                <path class="art-panel" vector-effect="non-scaling-stroke" transform="translate(60 -4) scale(5)" d="M7.5 8h9a4.5 4.5 0 0 1 4.3 5.8l-1 3.4a2.2 2.2 0 0 1-3.7.9L14 16h-4l-2.1 2.1a2.2 2.2 0 0 1-3.7-.9l-1-3.4A4.5 4.5 0 0 1 7.5 8Z"/>
-                <path class="art-g art-thick" d="M100 52v14M93 59h14"/>
-                <circle class="art-af a-pop" style="--d:300ms" cx="137.5" cy="56" r="4"/>
-                <circle class="art-af art-dim a-pop" style="--d:450ms" cx="147.5" cy="63.5" r="4"/>
-                <rect class="art-af a-pop" style="--d:600ms" x="48" y="22" width="5" height="5"/>
-                <rect class="art-af art-dim a-pop" style="--d:750ms" x="188" y="30" width="5" height="5"/>
-                <rect class="art-af art-dim a-pop" style="--d:900ms" x="56" y="94" width="4" height="4"/>
-                <rect class="art-af a-pop" style="--d:1050ms" x="182" y="92" width="4" height="4"/>
-              </svg>
-            </div>
-            <h3 class="card-title"><span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 8h9a4.5 4.5 0 0 1 4.3 5.8l-1 3.4a2.2 2.2 0 0 1-3.7.9L14 16h-4l-2.1 2.1a2.2 2.2 0 0 1-3.7-.9l-1-3.4A4.5 4.5 0 0 1 7.5 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg></span>Game Development</h3>
-            <p>Spiele für Mobil, PC und Browser.</p>
+            <a class="card-link" href="#kontakt" data-topic="ki" data-hint="Welcher Arbeitsschritt kostet Sie heute besonders viel Zeit?">Anfragen<span class="sr-only">: KI-Beratung</span><span aria-hidden="true"> →</span></a>
           </article>
         </div>
       </div>
@@ -239,18 +246,16 @@
         <div class="lab-copy">
           <p class="eyebrow">Rundum-Service</p>
           <h2 id="service-title">Sie führen Ihr Geschäft. Um die Technik kümmere ich mich.</h2>
-          <p class="lead">Getestet, gehostet, gesichert und überwacht. Alles läuft im Hintergrund.</p>
           <figure class="status-card" aria-label="Beispiel: Monatsbericht einer betreuten Webseite">
             <div class="status-head">
-              <span class="status-site">baeckerei-huber.de <span class="status-example">Beispiel</span></span>
+              <span class="status-site">baeckerei-huber.de <span class="status-example">Beispielansicht</span></span>
               <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Online</span>
             </div>
             <dl class="status-list">
-              <div><dt>Erreichbarkeit</dt><dd>99,98&nbsp;%</dd></div>
-              <div><dt>Letztes Backup</dt><dd>heute, 03:00</dd></div>
-              <div><dt>Updates</dt><dd>alle aktuell</dd></div>
-              <div><dt>Serverstandort</dt><dd>Deutschland</dd></div>
-              <div><dt>E-Mail-Postfächer</dt><dd>3 aktiv</dd></div>
+              <div><dt>Webseite</dt><dd class="is-ok">erreichbar</dd></div>
+              <div><dt>Letzte Sicherung</dt><dd class="is-ok">heute, 03:10 Uhr</dd></div>
+              <div><dt>Updates</dt><dd class="is-ok">aktuell</dd></div>
+              <div><dt>Server</dt><dd>in Deutschland</dd></div>
             </dl>
             <figcaption class="status-foot">
               <span>Monatsbericht Oktober</span>
@@ -423,9 +428,9 @@
               </figure>
             </div>
             <div class="project-body">
-              <p class="project-tag">Mobile App · iPhone <span class="project-status">Bald im App Store</span></p>
+              <p class="project-tag">Mobile App · iOS &amp; Android <span class="project-status">Im App Store und bei Google Play</span></p>
               <h3>StayInContact</h3>
-              <p>Erinnert Sie daran, sich bei den Menschen zu melden, die Ihnen wichtig sind. Für jeden Kontakt legen Sie einen eigenen Rhythmus fest, ein Tipp startet Anruf oder WhatsApp. Alle Daten bleiben offline auf dem Gerät.</p>
+              <p>Für alle, die im vollen Alltag Freunde und Familie aus den Augen verlieren. Sie legen fest, wie oft Sie sich bei wem melden möchten, und die App erinnert Sie rechtzeitig. Ein Tipp startet Anruf oder WhatsApp.</p>
               <ul class="project-facts">
                 <li>React Native &amp; Expo</li>
                 <li>27 Sprachen</li>
@@ -448,67 +453,13 @@
           <p class="eyebrow">Über mich</p>
           <h2 id="ueber-mich-title">Saša Stjepanović</h2>
           <p class="about-role">B. Sc. Informatik (TU München) und Gründer von GenZ Dev</p>
-          <p class="lead">Von der ersten Idee bis zum laufenden Betrieb haben Sie denselben Ansprechpartner.</p>
           <h3 class="about-steps-title" id="ablauf">So arbeiten wir zusammen</h3>
           <ol class="about-steps">
-            <li><span class="about-step-num" aria-hidden="true">1</span><div><strong>Gespräch</strong><span>30 Minuten, kostenlos. Danach ein Festpreis.</span></div></li>
-            <li><span class="about-step-num" aria-hidden="true">2</span><div><strong>Umsetzung</strong><span>Sie sehen Zwischenstände und geben frei.</span></div></li>
-            <li><span class="about-step-num" aria-hidden="true">3</span><div><strong>Betreuung</strong><span>Updates, Backups, Änderungen. Monatlich kündbar.</span></div></li>
+            <li><span class="about-step-num" aria-hidden="true">1</span><div><strong>Gespräch</strong></div></li>
+            <li><span class="about-step-num" aria-hidden="true">2</span><div><strong>Umsetzung</strong></div></li>
+            <li><span class="about-step-num" aria-hidden="true">3</span><div><strong>Betreuung</strong></div></li>
           </ol>
         </div>
-      </div>
-    </section>
-
-    <!-- 6 · Preise: Abrechnungsmodelle statt fester Beträge -->
-    <section class="section section-tint" id="preise" aria-labelledby="preise-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">Preise</p>
-          <h2 id="preise-title">So rechne ich ab.</h2>
-          <p class="lead">Keine Preisliste, sondern ein schriftlicher Preis nach dem Erstgespräch.</p>
-        </header>
-
-        <div class="pricing">
-          <article class="plan plan-featured">
-            <h3>Festpreis-Projekt</h3>
-            <p class="plan-desc">Für Apps, Webseiten und Games mit klarem Umfang.</p>
-            <ul class="check-list">
-              <li>Keine Nachforderungen für den vereinbarten Umfang</li>
-              <li>Zahlung in Teilbeträgen nach Projektfortschritt</li>
-            </ul>
-            <a class="btn btn-primary btn-block" href="#kontakt" data-topic="app">Projekt anfragen</a>
-          </article>
-
-          <article class="plan">
-            <h3>Beratung</h3>
-            <p class="plan-desc">Für KI-Beratung, Workshops und technische Fragen.</p>
-            <ul class="check-list">
-              <li>Nach Tagessatz oder als Paket mit festem Umfang</li>
-              <li>In München vor Ort oder remote</li>
-            </ul>
-            <a class="btn btn-ghost btn-block" href="#kontakt" data-topic="ki">Beratung anfragen</a>
-          </article>
-
-          <article class="plan">
-            <h3>Betreuung</h3>
-            <p class="plan-desc">Für Hosting, Pflege und App-Updates nach dem Launch.</p>
-            <ul class="check-list">
-              <li>Hosting in Deutschland, Backups, Sicherheitsupdates</li>
-              <li>Monatlich kündbar</li>
-            </ul>
-            <a class="btn btn-ghost btn-block" href="#kontakt" data-topic="web">Betreuung anfragen</a>
-          </article>
-        </div>
-
-        <div class="promise theme-dark">
-          <div>
-            <h3>Ihr Angebot in 48 Stunden</h3>
-            <p>Schriftlich und unverbindlich, zwei Werktage nach dem Erstgespräch.</p>
-          </div>
-          <a class="btn btn-primary" href="https://calendar.app.google/Z7TmDE9m3mkNC59m9" rel="noopener" target="_blank">Erstgespräch buchen<span class="sr-only"> (öffnet in neuem Tab)</span></a>
-        </div>
-
-        <p class="fineprint">Als Kleinunternehmer gemäß § 19 UStG berechne ich keine Umsatzsteuer.</p>
       </div>
     </section>
 
@@ -552,7 +503,7 @@
         <div class="contact-copy">
           <p class="eyebrow">Kontakt</p>
           <h2 id="kontakt-title">Erzählen Sie mir von Ihrem Projekt.</h2>
-          <p class="lead">Ich antworte innerhalb eines Werktags. Das Erstgespräch ist kostenlos, in ganz Deutschland per Video, in München auch persönlich.</p>
+          <p class="lead">Kostenloses Erstgespräch. Danach ein schriftlicher Festpreis.</p>
 
           <div class="person">
             <img class="person-photo" src="assets/portrait-112.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
@@ -579,7 +530,7 @@
               Per WhatsApp schreiben<span class="sr-only"> (öffnet in neuem Tab)</span>
             </a>
           </div>
-          <p class="contact-note muted">Kostenlos, 30 Minuten per Video. Den Termin wählen Sie direkt in meinem Kalender.</p>
+          <p class="contact-note muted">30 Minuten per Video, in München auch persönlich. Als Kleinunternehmer gemäß § 19 UStG ohne Umsatzsteuer.</p>
         </div>
 
         <form class="contact-form" data-contact-form novalidate>
@@ -604,7 +555,6 @@
               <option value="ki">KI-Beratung</option>
               <option value="web">Webseite</option>
               <option value="shop">Online-Shop oder Buchungssystem</option>
-              <option value="game">Game Development</option>
               <option value="other">Etwas anderes</option>
             </select>
           </div>
@@ -617,6 +567,7 @@
             <label for="dsgvo">Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden.</label>
           </div>
           <button class="btn btn-primary btn-block" type="submit">Anfrage senden</button>
+          <p class="form-next">Beim Senden öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht. Sie landet direkt bei mir, ich antworte innerhalb eines Werktags.</p>
           <p class="form-status" role="status" aria-live="polite" data-form-status></p>
         </form>
       </div>
@@ -630,7 +581,7 @@
           <img class="logo-mark" src="assets/logo-mark.svg" alt="" width="46" height="29">
           <span>GenZ Dev</span>
         </a>
-        <p class="muted">Apps, KI-Beratung, Webseiten und Games. Saša Stjepanović, München.</p>
+        <p class="muted">Webseiten, Apps und KI. Saša Stjepanović, München.</p>
       </div>
       <nav aria-label="Rechtliches und Social Media">
         <ul class="footer-links">

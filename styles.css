@@ -1161,3 +1161,502 @@ a:hover { text-decoration-thickness: 2px; }
   /* Kachel-Raster: Standbild für alle, die im System „Bewegung reduzieren“ eingestellt haben */
   .lab-stage * { animation: none !important; }
 }
+
+/* ==========================================================================
+   Neue Startseite: durchgehend dunkel, Kopfbereich mit Laptop und Handy
+   ========================================================================== */
+
+
+/* Kopfbereich: Überschrift mittig, darunter groß Laptop und Handy */
+.hero-stack { padding: clamp(40px, 6vw, 88px) 0 clamp(48px, 6vw, 96px); overflow-x: clip; text-align: center; }
+.hero-stack .hero-copy { display: flex; flex-direction: column; align-items: center; }
+.hero-stack .hero-actions { justify-content: center; margin-top: clamp(24px, 3vw, 36px); }
+
+/* Überschrift: Webseite. App. KI. leuchten passend zur Szene */
+.hero-punch { max-width: none; margin-inline: auto; font-size: clamp(2.6rem, 6vw, 5.5rem); line-height: 1.02; letter-spacing: -0.035em; }
+@media (min-width: 900px) { .hero-l1, .hero-punch-2 { white-space: nowrap; } }
+.hero-punch-2 { color: var(--mint); }
+.hw { transition: color 400ms ease; }
+.motion .hero-punch-2 { color: var(--ink); }
+.motion .hw { color: #6f7a85; }          /* gedämpft, große Schrift bleibt ≥ 3:1 lesbar */
+.motion .hw.is-active { color: var(--mint); }
+.hero-micro { margin-top: 18px; color: var(--muted); font-size: 0.9375rem; letter-spacing: 0.01em; }
+
+/* Geräte: Laptop links, Handy rechts davor. Bildschirme der Bilder sind durchsichtig,
+   der Inhalt liegt dahinter. Prozentwerte = vermessene Bildschirmkanten der Bilder. */
+.devices {
+  position: relative;
+  width: min(1040px, 100%);
+  margin: clamp(40px, 5vw, 64px) auto 0;
+  text-align: left;
+}
+/* Laptop und Handy in einer Box: alle Maße in % der Breite, darum skaliert alles gemeinsam.
+   Die Box ist so hoch wie der Laptop; das Handy steht rechts davor und darf unten etwas überstehen. */
+.device-pair { position: relative; margin-bottom: 4%; }
+.laptop { position: relative; z-index: 0; width: 86%; isolation: isolate; }
+.laptop-frame, .phone-frame {
+  position: relative; z-index: 1;
+  display: block; width: 100%; height: auto;
+  pointer-events: none; user-select: none;
+}
+.laptop-screen {
+  position: absolute; left: 14.37%; top: 4.06%; width: 71.25%; height: 85%;
+  overflow: hidden; border-radius: 0.5%;
+  background: #faf8f5;
+  container-type: inline-size;
+}
+.phone {
+  position: absolute; z-index: 2; right: 2%; bottom: -9%; width: 23%;
+  filter: drop-shadow(0 28px 36px rgb(0 0 0 / 0.55));
+  container-type: inline-size; /* Schrift und Abstände im Handy wachsen mit dem Handy */
+  transition: transform 600ms var(--ease-out);
+}
+.devices[data-focus="phone"] .phone { transform: translateY(-2.5%) scale(1.03); }
+.phone-screen {
+  position: absolute; left: 4.85%; top: 1.97%; width: 90.4%; height: 96.05%;
+  overflow: hidden; border-radius: 18.5% / 8.7%;
+  background: linear-gradient(180deg, #0f1c24, #0b1016 45%);
+  color: #eef3f2; font-size: 4.6cqw; line-height: 1.35; text-align: left;
+}
+.phone .scene { padding: 4cqw 5cqw 5cqw; }
+.phone .screen-status { padding: 0 4.5cqw; margin-bottom: 2.4em; }
+
+/* Webseite auf dem Laptop (Beispiel Salon Lina) */
+.site {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; gap: 2.4cqw;
+  padding: 1.6cqw 4cqw 3cqw;
+  background: #faf8f5; color: #1b1f24;
+  font-size: 1.55cqw; line-height: 1.35;
+}
+.site p { margin: 0; }
+.site-nav { display: flex; align-items: center; gap: 2em; }
+.site-nav b { margin-right: auto; font-size: 1.15em; letter-spacing: -0.01em; }
+.site-links { display: flex; gap: 1.4em; }
+.site-links i { display: block; width: 3.6em; height: 0.5em; border-radius: 99px; background: #d9d4cc; }
+.site-cta { padding: 0.55em 1.2em; border-radius: 99px; background: #1b1f24; color: #fff; font-weight: 600; font-size: 0.9em; }
+.site-hero { flex: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5cqw; align-items: center; }
+.site-kicker { color: #0a8a66; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8em; }
+.site-title { margin-top: 0.3em !important; font-size: 2.8em; font-weight: 750; line-height: 1.02; letter-spacing: -0.03em; }
+.site-lines { display: grid; gap: 0.6em; margin-top: 1.3em; }
+.site-lines i { display: block; height: 0.55em; border-radius: 99px; background: #dcd7cf; }
+.site-lines i:nth-child(1) { width: 92%; }
+.site-lines i:nth-child(2) { width: 68%; }
+.site-btn {
+  position: relative; display: inline-flex; margin-top: 1.5em;
+  padding: 0.8em 1.6em; border-radius: 99px;
+  background: var(--grad); color: var(--on-grad); font-weight: 700;
+}
+.site-cursor {
+  position: absolute; right: -1.1em; bottom: -1.5em; width: 2.2em; height: 2.2em;
+  fill: #fff; stroke: #111; stroke-width: 1.5; stroke-linejoin: round;
+}
+.site-img {
+  position: relative; aspect-ratio: 4 / 3.3; border-radius: 1.2em;
+  background:
+    radial-gradient(70% 60% at 70% 30%, #ffd9c2, transparent 70%),
+    radial-gradient(60% 60% at 20% 90%, rgb(93 245 137 / 0.55), transparent 70%),
+    linear-gradient(135deg, #f3e3d6, #d7efe6);
+}
+.site-img span {
+  position: absolute; left: 1em; bottom: 1em;
+  width: 9em; height: 2.4em; border-radius: 99px;
+  background: #fff; box-shadow: 0 0.4em 1.2em rgb(0 0 0 / 0.08);
+}
+.site-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; }
+.site-cards span { height: 6cqw; border-radius: 0.8em; background: #fff; border: 1px solid #ebe6df; }
+.site .site-toast {
+  position: absolute; left: 4cqw; bottom: 3cqw; margin: 0;
+  background: #0e1218; color: #f1f5f4; border-color: transparent;
+  box-shadow: 0 1em 2.4em rgb(0 0 0 / 0.25);
+}
+
+/* Aufbau-Animation der Laptop-Webseite (läuft bei jeder Webseiten-Szene neu) */
+.motion .site [data-step] { opacity: 0; transform: translateY(10px) scale(0.97); }
+.motion .site.is-on [data-step] { animation: step-in 440ms var(--ease-out) var(--d, 0ms) both; }
+.motion .site.is-built:not(.is-on) [data-step] { opacity: 1; transform: none; }
+.motion .site.is-built:not(.is-on) .site-toast { opacity: 0; transition: opacity 300ms ease; }
+.motion .site:not(.is-on) .site-cursor { opacity: 0; }
+.motion .site.is-on .site-cursor { animation: cursor 1200ms var(--ease-out) 1100ms both; }
+.motion .site.is-on .site-btn { animation: step-in 440ms var(--ease-out) var(--d) both, press 260ms ease 2150ms; }
+@keyframes cursor {
+  0% { opacity: 0; transform: translate(9em, 5em); }
+  15% { opacity: 1; }
+  72% { transform: none; }
+  84% { transform: scale(0.82); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes press { 50% { transform: scale(0.94); } }
+
+/* Handy: Webseiten-Szene hell wie die Laptop-Seite */
+.phone .scene-web { background: #faf8f5; color: #1b1f24; }
+.phone .scene-web .web-bar { background: #ece8e2; color: #4b525a; }
+.phone .scene-web .web-lines i { background: #dcd7cf; }
+.phone .scene-web .web-tiles span { background: #fff; border-color: #ebe6df; }
+.phone .scene-web .web-tiles span:nth-child(2) { background: #dff5ea; }
+.phone .scene-web .web-hero {
+  background:
+    radial-gradient(70% 60% at 70% 30%, #ffd9c2, transparent 70%),
+    radial-gradient(60% 60% at 20% 90%, rgb(93 245 137 / 0.55), transparent 70%),
+    linear-gradient(135deg, #f3e3d6, #d7efe6);
+  color: #1b1f24;
+}
+.phone .scene-web .web-hero small { color: #4b525a; }
+
+/* Bildschirm mit drei übereinanderliegenden Szenen */
+.scene {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+}
+.motion .scene { opacity: 0; transition: opacity 420ms ease; pointer-events: none; }
+.motion .scene.is-on { opacity: 1; pointer-events: auto; }
+html:not(.motion) .scene:not(.is-on) { display: none; }
+
+/* Inhalt einer Szene baut sich Schritt für Schritt auf */
+.motion .scene [data-step] { opacity: 0; transform: translateY(10px) scale(0.97); }
+.motion .scene.is-on [data-step] { animation: step-in 440ms var(--ease-out) var(--d, 0ms) both; }
+.motion .scene.is-leaving [data-step] { opacity: 1; transform: none; }
+@keyframes step-in { to { opacity: 1; transform: none; } }
+
+@media (max-width: 639px) {
+  .device-pair { margin: 8% 0 26%; }
+  .laptop { width: 92%; }
+  .phone { width: 33%; right: 0; bottom: -40%; }
+}
+
+/* Szene 1 · Webseite */
+.web-bar {
+  display: flex; align-items: center; justify-content: center; gap: 0.4em;
+  margin-bottom: 0.9em; padding: 0.45em 0.8em; border-radius: 999px;
+  background: #161c23; color: #b8c2ca; font-size: 0.85em;
+}
+.web-bar svg { width: 1.05em; height: 1.05em; fill: none; stroke: var(--mint); stroke-width: 2; stroke-linecap: round; }
+.web-hero {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 7.2em; padding: 0.9em; border-radius: 0.9em;
+  background:
+    radial-gradient(120% 90% at 85% 10%, rgb(5 209 231 / 0.55), transparent 60%),
+    radial-gradient(90% 80% at 10% 100%, rgb(93 245 137 / 0.45), transparent 65%),
+    #12303a;
+}
+.web-hero strong { font-size: 1.35em; font-weight: 700; letter-spacing: -0.01em; }
+.web-hero small { color: #d6e2e4; font-size: 0.85em; }
+.web-lines { display: grid; gap: 0.4em; margin-top: 0.9em; }
+.web-lines i { display: block; height: 0.42em; border-radius: 99px; background: #26303a; }
+.web-lines i:nth-child(1) { width: 92%; }
+.web-lines i:nth-child(2) { width: 78%; }
+.web-lines i:nth-child(3) { width: 54%; }
+.web-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45em; margin-top: 0.9em; }
+.web-tiles span { aspect-ratio: 1; border-radius: 0.6em; background: #1b232b; border: 1px solid rgb(255 255 255 / 0.06); }
+.web-tiles span:nth-child(2) { background: rgb(93 245 137 / 0.14); }
+.web-btn {
+  position: relative; display: grid; place-items: center;
+  margin-top: 0.9em; min-height: 2.6em; border-radius: 999px;
+  background: var(--grad); color: var(--on-grad); font-weight: 650;
+}
+.web-tap {
+  position: absolute; left: 62%; top: 50%;
+  width: 2.2em; height: 2.2em; margin: -1.1em 0 0 -1.1em; border-radius: 50%;
+  background: rgb(255 255 255 / 0.55); opacity: 0;
+}
+.motion .scene.is-on .web-tap { animation: tap 700ms ease-out 1850ms both; }
+@keyframes tap { 0% { opacity: 0; transform: scale(0.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
+
+/* Hinweis-Karte unten im Bildschirm (Webseite online / Zeit gespart) */
+.scene-toast {
+  display: flex; align-items: center; gap: 0.7em;
+  margin-top: auto; padding: 0.75em 0.85em; border-radius: 1em;
+  background: rgb(93 245 137 / 0.12); border: 1px solid rgb(93 245 137 / 0.3);
+}
+.scene-toast strong { display: block; font-weight: 650; }
+.scene-toast small { display: block; color: #a9b4bd; font-size: 0.82em; }
+.motion .scene.is-on .scene-toast { animation: toast-in 520ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) both; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(1.2em) scale(0.9); } to { opacity: 1; transform: none; } }
+
+/* Szene 2 · App: Uhrzeiten antippen */
+.screen-chips { display: flex; gap: 0.45em; flex-wrap: wrap; }
+.screen-chip {
+  min-height: 2.5em; padding: 0 0.95em;
+  border-radius: 999px; border: 1.5px solid rgb(93 245 137 / 0.55);
+  background: rgb(93 245 137 / 0.08); color: #eef3f2;
+  font: inherit; font-weight: 600; cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms var(--ease-out);
+}
+.screen-chip:active { transform: scale(0.95); }
+.screen-chip:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .screen-chip:hover { background: rgb(93 245 137 / 0.2); border-color: var(--mint); }
+}
+.screen-chip.is-selected { background: var(--grad); color: var(--on-grad); border-color: transparent; }
+.picked-only { display: none; }
+.is-picked .picked-only { display: flex; animation: chat-in 320ms var(--ease-out) both; }
+.is-picked .bubble.picked-only { display: block; }
+.is-picked .bubble-card.picked-only { animation: chat-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 350ms both; }
+@keyframes chat-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes chat-pop { from { opacity: 0; transform: scale(0.85); } }
+
+/* Szene 3 · KI antwortet nachts */
+.ki-typing { display: flex; gap: 0.3em; align-self: flex-end; margin: 0; padding: 0.7em 0.85em; border-radius: 1.1em; background: #1d242d; }
+.ki-typing i { width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--mint); }
+.motion .scene.is-on .ki-typing { animation: step-in 300ms var(--ease-out) var(--d) both, typing-out 200ms ease 1850ms forwards; }
+.motion .scene.is-on .ki-typing i { animation: dot 900ms ease-in-out infinite; }
+.ki-typing i:nth-child(2) { animation-delay: 150ms !important; }
+.ki-typing i:nth-child(3) { animation-delay: 300ms !important; }
+@keyframes dot { 0%, 100% { opacity: 0.35; transform: none; } 40% { opacity: 1; transform: translateY(-0.2em); } }
+@keyframes typing-out { to { opacity: 0; height: 0; padding: 0; margin: -0.3em 0; } }
+.ki-reply small { display: block; margin-top: 0.35em; font-size: 0.75em; font-weight: 650; opacity: 0.75; }
+.ki-clock {
+  flex: none; width: 1.9em; height: 1.9em; border-radius: 50%;
+  background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2304241d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='M10 6.8V10l2.2 1.6'/%3E%3C/svg%3E") center / 1.4em no-repeat;
+}
+.scene-ki .screen-chat { gap: 0.55em; }
+
+/* Knöpfe unter dem Handy: zeigen die aktuelle Szene, springen per Klick */
+.scene-dots {
+  position: relative; width: fit-content; margin: 24px auto 0;
+  display: flex; gap: 6px; padding: 4px; border-radius: 999px;
+  background: rgb(255 255 255 / 0.05); border: 1px solid var(--line);
+}
+.scene-dots button {
+  min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--muted);
+  font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+.scene-dots button[aria-pressed="true"] { background: var(--mint); color: #04241d; }
+.scene-dots button:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .scene-dots button[aria-pressed="false"]:hover { color: var(--ink); }
+}
+
+/* Hinweis über dem Handy, solange auf einen Tipp gewartet wird */
+.demo-hint {
+  position: absolute; top: 0; left: 50%; z-index: 2;
+  display: inline-flex; align-items: center; gap: 8px; margin: 0;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgb(14 18 24 / 0.85); border: 1px solid var(--line);
+  color: var(--ink); font-size: 0.875rem; font-weight: 560; white-space: nowrap;
+  opacity: 0; transform: translate(-50%, 6px);
+  transition: opacity 300ms ease, transform 300ms var(--ease-out);
+  pointer-events: none;
+}
+.demo-hint svg { width: 18px; height: 18px; fill: none; stroke: var(--mint); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.is-choosing .demo-hint { opacity: 1; transform: translate(-50%, 0); }
+.motion .is-choosing .demo-hint svg { animation: hint-tap 1.4s var(--ease-out) infinite; }
+@keyframes hint-tap { 0%, 100% { transform: none; } 40% { transform: translateY(2px) scale(0.92); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-picked .picked-only, .is-picked .bubble-card.picked-only { animation: none; }
+}
+
+
+/* Hinweis sitzt über dem Handy */
+.phone .demo-hint { top: auto; bottom: calc(100% + 10px); }
+
+/* Uhrzeiten pulsieren leicht, solange auf einen Tipp gewartet wird */
+.motion .is-choosing .screen-chip:not(.is-selected) { animation: chip-pulse 1.6s ease-in-out infinite; }
+.motion .is-choosing .screen-chip:nth-child(2) { animation-delay: 200ms; }
+.motion .is-choosing .screen-chip:nth-child(3) { animation-delay: 400ms; }
+@keyframes chip-pulse { 50% { background: rgb(93 245 137 / 0.28); border-color: var(--mint); } }
+
+@media (max-width: 639px) {
+  .hero-punch { font-size: min(10vw, 2.6rem); }
+  .hero-l1 { white-space: nowrap; }
+  .phone .demo-hint { display: none; }
+}
+
+/* ---------- Durchgehend dunkel ----------
+   body trägt theme-dark, damit alle Bereiche dieselben dunklen Farben nutzen.
+   Abstufung nur über drei Flächen: Grund, leicht angehoben, Karte.
+   Trennung zwischen Bereichen über eine feine Linie statt Hell-Dunkel-Sprung. */
+:root { --night: #0b0f14; }
+body.theme-dark { --bg: #0b0f14; --tint: #10151c; --surface: #161c24; }
+.hero::after { display: none; }                       /* kein Leuchten mehr über der Kante */
+.section + .section { border-top: 1px solid var(--line); }
+#service, .section-contact { background-color: var(--tint); }
+.card, .plan, .contact-form, .faq details, .project { box-shadow: none; }
+.card { background: var(--surface); }
+.card-art { background: #0f141a; }
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23bcc5cc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+}
+.field input:focus, .field select:focus, .field textarea:focus { box-shadow: 0 0 0 3px rgb(93 245 137 / 0.18); }
+.field [aria-invalid="true"] { border-color: #ff7a7f; }
+.form-status[data-state="error"] { color: #ff9a9e; }
+.site-footer { background: var(--bg); }
+
+/* Sprunglink: auf dunkler Seite ist --ink hell, darum dunkle Schrift */
+.theme-dark .skip-link { color: var(--bg); }
+
+/* Leistungen: drei Karten in der Reihenfolge der Überschrift (Webseite, App, KI) */
+.cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 899px) { .cards-3 { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 640px) { .card:nth-child(3) .card-art { --base: 240ms; } }
+
+/* ---------- Licht unter den Geräten ---------- */
+.device-pair { isolation: isolate; }
+
+.device-pair::before,
+.device-pair::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Zwei Lichtweiten: flacher Reflex am Gehäuse und weicher Schein auf der Fläche. */
+.device-pair::before {
+  left: -21%;
+  top: 62%;
+  width: 118%;
+  height: 75%;
+  background:
+    radial-gradient(ellipse 42% 13% at center,
+      rgb(101 245 228 / 0.62), rgb(55 217 201 / 0.22) 46%, transparent 100%),
+    radial-gradient(ellipse closest-side,
+      rgb(39 206 186 / 0.52), rgb(35 171 159 / 0.26) 44%,
+      rgb(31 146 139 / 0.08) 73%, transparent 100%);
+}
+
+/* Schmales Streiflicht an der rechten Handykante. */
+.device-pair::after {
+  left: 87%;
+  top: 9%;
+  width: 21%;
+  height: 89%;
+  background: radial-gradient(ellipse closest-side,
+    rgb(137 255 191 / 0.54), rgb(88 227 165 / 0.24) 37%,
+    rgb(63 181 139 / 0.07) 71%, transparent 100%);
+}
+
+@media (max-width: 639px) {
+  .device-pair::before { left: -17%; }
+  .device-pair::after {
+    left: 90%;
+    top: 5%;
+    width: 19%;
+    height: 124%;
+  }
+}
+
+/* ---------- Feinschliff nach Review ---------- */
+/* Unterzeile: ein persönlicher Satz zwischen Überschrift und Buttons */
+.hero-sub { max-width: 44ch; margin: 22px auto 0; color: var(--ink-2); }
+
+/* Szenen-Schalter größer, darunter eine Zeile, was gerade passiert */
+.scene-dots { gap: 4px; padding: 5px; }
+.scene-dots button { min-height: 44px; padding: 0 22px; font-size: 0.9375rem; }
+.scene-caption {
+  margin: 14px auto 0; max-width: 40ch; text-align: center;
+  color: var(--ink-2); font-size: 0.9375rem;
+}
+.motion .scene-caption.is-in { animation: caption-in 380ms var(--ease-out) both; }
+@keyframes caption-in { from { opacity: 0; transform: translateY(4px); } }
+
+/* Kleine erklärende Texte auf dem dunklen Grund etwas heller */
+.theme-dark { --muted: #a7b1ba; --ink-2: #c9d1d7; }   /* gilt auch für Bereiche, die selbst theme-dark tragen */
+
+/* ---------- Zweite Review-Runde ---------- */
+/* Porträt direkt unter dem Hauptbutton: zeigt, wessen Hand „alles aus einer Hand“ ist */
+.hero-person {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin: 22px auto 0; text-align: left;
+  color: var(--ink-2); font-size: 0.9375rem; line-height: 1.3;
+}
+.hero-person img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--mint); }
+.hero-person strong { color: var(--ink); font-weight: 650; }
+.hero-person small { display: block; color: var(--muted); font-size: 0.8125rem; }
+
+/* Leistungskarten: ganze Karte führt zum Formular, Thema ist vorausgewählt */
+.card { position: relative; }
+.card-link {
+  margin-top: auto; padding-top: 14px;
+  color: var(--mint); font-size: 0.9375rem; font-weight: 600; text-decoration: none;
+}
+.card-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card-link:focus-visible { outline: none; }
+.card:has(.card-link:focus-visible) { outline: 2px solid var(--mint); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .card:has(.card-link:hover) { border-color: rgb(93 245 137 / 0.45); }
+}
+
+/* Status-Karte: grüner Haken vor den guten Zuständen */
+.status-list dd.is-ok { display: inline-flex; align-items: center; gap: 8px; }
+.status-list dd.is-ok::before {
+  content: ""; width: 16px; height: 16px; border-radius: 50%; flex: none;
+  background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2304241d' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 10.5 2.6 2.6L14 7.5'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* Was nach dem Senden passiert */
+.form-next { margin: 4px 0 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+
+/* Handy-Ansicht: bei App und KI wird das iPhone groß genug zum Lesen und Tippen */
+@media (max-width: 639px) {
+  .device-pair { margin-top: 34%; }
+  .laptop { transition: opacity 500ms ease; }
+  .devices[data-focus="phone"] .phone { transform: scale(1.45); transform-origin: 75% 85%; }
+  .devices[data-focus="phone"] .laptop { opacity: 0.35; }
+}
+
+/* ---------- Demo-Webseite dunkel ----------
+   Die helle Beispielseite im MacBook war die größte helle Fläche im ersten Bildschirm.
+   Jetzt dunkel wie der Rest, Mint bleibt der Akzent. */
+.laptop-screen, .site { background: #10151b; }
+.site { color: #eef3f2; }
+.site-links i, .site-lines i { background: #2a333d; }
+.site-cta { background: #eef3f2; color: #0b0f14; }
+.site-kicker { color: var(--mint); }
+.site-img {
+  background:
+    radial-gradient(70% 60% at 72% 28%, rgb(5 209 231 / 0.35), transparent 70%),
+    radial-gradient(60% 60% at 20% 90%, rgb(93 245 137 / 0.3), transparent 70%),
+    #16202a;
+}
+.site-img span { background: #1f2933; box-shadow: none; }
+.site-cards span { background: #161d25; border-color: rgb(255 255 255 / 0.07); }
+.site .site-toast { background: #1a222b; border: 1px solid rgb(93 245 137 / 0.35); }
+
+.phone .scene-web { background: #10151b; color: #eef3f2; }
+.phone .scene-web .web-bar { background: #1a222b; color: #b8c2ca; }
+.phone .scene-web .web-lines i { background: #2a333d; }
+.phone .scene-web .web-tiles span { background: #161d25; border-color: rgb(255 255 255 / 0.07); }
+.phone .scene-web .web-tiles span:nth-child(2) { background: rgb(93 245 137 / 0.14); }
+.phone .scene-web .web-hero {
+  background:
+    radial-gradient(70% 60% at 72% 28%, rgb(5 209 231 / 0.4), transparent 70%),
+    radial-gradient(60% 60% at 20% 90%, rgb(93 245 137 / 0.35), transparent 70%),
+    #16202a;
+  color: #eef3f2;
+}
+.phone .scene-web .web-hero small { color: #b8c2ca; }
+
+/* Lichtband: viele feine Linien, die langsam fließen (Canvas, gezeichnet in main.js).
+   Liegt hinter Glow und Geräten, reicht über die ganze Bildschirmbreite. */
+.wave {
+  position: absolute; z-index: -2; left: 50%; top: -8%;
+  display: block; width: 100vw; height: 133%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+@media (max-width: 639px) { .wave { top: 0; height: 150%; } }
+
+/* ---------- Erster Bildschirm: Geräte sofort sichtbar ----------
+   Auf Desktop und Laptop sieht man MacBook, iPhone und den Schalter darunter
+   ohne Scrollen. Die
+   Geräte werden nach der Fensterhöhe begrenzt: verfügbare Höhe geteilt durch
+   das Seitenverhältnis der Gerätegruppe (Höhe ≈ 0,47 × Breite). */
+@media (min-width: 900px) {
+  .hero-stack { padding-top: clamp(20px, 3.5svh, 56px); padding-bottom: clamp(32px, 5svh, 72px); }
+  .hero-punch { font-size: clamp(2.6rem, min(5.6vw, 7.4svh), 5.5rem); }
+  .hero-sub { margin-top: clamp(10px, 1.8svh, 22px); }
+  .hero-stack .hero-actions { margin-top: clamp(16px, 2.6svh, 32px); }
+  .hero-person { margin-top: clamp(16px, 2.6svh, 32px); }
+  .devices {
+    width: min(1040px, 100%, max(540px, (75svh - 340px) / 0.47));
+    margin-top: clamp(18px, 3svh, 44px);
+  }
+  .scene-dots { margin-top: 14px; }
+}
+
+/* Handy-Demo ist reine Animation: Uhrzeiten sind keine Knöpfe, nichts zum Antippen */
+.screen-chip { display: inline-grid; place-items: center; cursor: default; pointer-events: none; }

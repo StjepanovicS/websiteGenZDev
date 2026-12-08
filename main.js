@@ -22,78 +22,107 @@ document.addEventListener("DOMContentLoaded", () => {
     }).observe(statusCard);
   }
 
-  // App-Showcase: läuft von selbst ab, sobald die Sektion im Bild ist
-  // (früher per Scroll – da dachten viele, die Seite sei zu Ende).
-  // Fortschritt p 0…1 über die Zeit: Drehung → Bildschirm an (Logo) →
-  // App-Inhalt → Chat-Nachrichten. Danach kurz stehen lassen, Bildschirm
-  // ausblenden und ab „Bildschirm aus“ wiederholen; gedreht wird nur einmal.
-  // Außerhalb des Bildes oder im Hintergrund-Tab pausiert die Szene.
+  // Hero mit Laptop und Handy: drei Szenen im Wechsel.
+  // 0 Webseite (baut sich auf dem Laptop und mobil auf dem Handy auf),
+  // 1 App (hier kann man selbst eine Uhrzeit antippen), 2 KI.
+  // Das passende Wort in der Überschrift und der Knopf unter den Geräten leuchten mit.
   const showcase = document.querySelector("[data-showcase]");
-  if (showcase && document.documentElement.classList.contains("motion")) {
-    const device = showcase.querySelector("[data-device]");
-    const screen = showcase.querySelector("[data-screen]");
-    const boot = showcase.querySelector("[data-boot]");
-    const glass = showcase.querySelector("[data-glass]");
-    const glow = showcase.querySelector("[data-glow]");
-    const bubbles = [...showcase.querySelectorAll("[data-bubble]")];
-    const steps = [...showcase.querySelectorAll("[data-step]")];
+  const stage = showcase && showcase.querySelector("[data-stage]");
+  const chat = showcase && showcase.querySelector("[data-chat]");
+  const chips = chat ? [...chat.querySelectorAll(".screen-chip")] : [];
+  const scenes = showcase ? [...showcase.querySelectorAll("[data-scene]")] : [];
+  const words = showcase ? [...showcase.querySelectorAll("[data-word]")] : [];
+  const dots = showcase ? [...showcase.querySelectorAll("[data-goto]")] : [];
+  const site = showcase && showcase.querySelector("[data-site]");
+  const caption = showcase && showcase.querySelector(".scene-caption");
+  const motion = document.documentElement.classList.contains("motion");
+  let onPicked = () => {};
+  let current = -1;
 
-    const clamp = (v) => Math.min(1, Math.max(0, v));
-    const range = (p, from, to) => clamp((p - from) / (to - from));
-    const smooth = (t) => t * t * (3 - 2 * t);
+  const resetChat = () => {
+    chat.classList.remove("is-picked");
+    chips.forEach((c) => c.classList.remove("is-selected"));
+  };
+  const pick = (btn) => {
+    if (chat.classList.contains("is-picked")) return;
+    chips.forEach((c) => c.classList.toggle("is-selected", c === btn));
+    chat.querySelectorAll("[data-time-out]").forEach((el) => { el.textContent = btn.dataset.time; });
+    chat.classList.add("is-picked");
+    onPicked();
+  };
+  const show = (i) => {
+    const prev = scenes[current];
+    if (prev && current !== i) {
+      // die alte Szene blendet als Ganzes aus, ihr Inhalt bleibt dabei stehen
+      prev.classList.add("is-leaving");
+      setTimeout(() => prev.classList.remove("is-leaving"), 450);
+    }
+    current = i;
+    scenes.forEach((s, k) => {
+      const on = k === i;
+      s.classList.toggle("is-on", on);
+      s.inert = !on;
+      s.setAttribute("aria-hidden", String(!on));
+    });
+    words.forEach((w, k) => w.classList.toggle("is-active", k === i));
+    dots.forEach((d, k) => d.setAttribute("aria-pressed", String(k === i)));
+    if (caption && dots[i]) {
+      // Erklärzeile zur Szene, kurz ausblenden und neu einblenden
+      caption.classList.remove("is-in"); void caption.offsetWidth;
+      caption.textContent = dots[i].dataset.caption; caption.classList.add("is-in");
+    }
+    stage.dataset.focus = i === 0 ? "laptop" : "phone";
+    if (site) {
+      // Laptop-Webseite bei jeder Webseiten-Szene neu aufbauen, sonst fertig stehen lassen
+      if (i === 0) { site.classList.remove("is-on"); void site.offsetWidth; site.classList.add("is-on", "is-built"); }
+      else site.classList.remove("is-on");
+    }
+    if (i === 1) resetChat();
+  };
 
-    const PLAY = 8000; // ms für p 0 → 1
-    const HOLD = 3500; // Endbild stehen lassen
-    const FADE = 500;  // Bildschirm aus
-    const LOOP_FROM = 0.2; // Wiederholung: Handy steht schon, Bildschirm dunkel
+  if (showcase && !motion) {
+    // ohne Animation: App-Szene als fertiges Bild, Knöpfe wechseln die Szene
+    show(1);
+    pick(chips[0]);
+    dots.forEach((d) => d.addEventListener("click", () => {
+      show(Number(d.dataset.goto));
+      if (current === 1) pick(chips[0]);
+    }));
+  }
 
-    let activeStep = 0;
-    let spun = false; // Drehung nur beim ersten Durchlauf
-    let p = 0, phase = "play", phaseTime = 0;
+  if (showcase && motion) {
+    const INTRO = 1100;          // Geräte blenden ein, dann startet die erste Szene
+    const DUR = [5600, 0, 6400]; // Webseite, (App: siehe unten), KI
+    const CHIPS_AT = 1900;       // ab hier sind die Uhrzeiten sichtbar
+    const WAIT = 1300;           // kurz zeigen, dann wählt die Demo selbst eine Uhrzeit
+    const HOLD = 2800;           // Bestätigung stehen lassen
 
-    const render = (dim = 1) => {
-      if (p >= 0.36) spun = true;
-      const t = spun ? 1 : smooth(range(p, 0, 0.36)); // nach vorn drehen
-      const k = 1 - t;
-      const lift = window.innerWidth < 900 ? 3 : 8;
-      device.style.transform =
-        `translateY(${k * lift}vh) rotateX(${k * 22}deg) rotateY(${k * -34}deg) rotateZ(${k * -10}deg) scale(${0.86 + t * 0.14})`;
-      glass.style.transform = `translateX(${(t - 0.5) * 70}%)`;
+    let started = false, t = 0, pickedAt = -1, hold = HOLD;
+    words.forEach((w) => w.classList.remove("is-active"));
+    dots.forEach((d) => d.setAttribute("aria-pressed", "false"));
 
-      const power = range(p, 0.32, 0.38); // Bildschirm geht an: Logo
-      boot.style.opacity = power * (1 - range(p, 0.42, 0.47)) * dim;
-      screen.style.opacity = range(p, 0.43, 0.49) * dim; // App erscheint
-      glow.style.opacity = range(p, 0.32, 0.46) * dim;
+    const go = (i) => { show(i); t = 0; pickedAt = -1; };
+    onPicked = () => { pickedAt = t; hold = HOLD; };
 
-      bubbles.forEach((el, i) => {
-        const s = smooth(range(p, 0.52 + i * 0.09, 0.59 + i * 0.09));
-        el.style.opacity = s * dim;
-        el.style.transform = `translateY(${(1 - s) * 12}px) scale(${0.96 + s * 0.04})`;
-      });
-
-      const step = p < 0.3 ? 0 : p < 0.5 ? 1 : 2;
-      if (step !== activeStep) {
-        steps[activeStep].classList.remove("is-active");
-        steps[step].classList.add("is-active");
-        activeStep = step;
-      }
-    };
+    dots.forEach((d) => d.addEventListener("click", () => {
+      started = true;
+      go(Number(d.dataset.goto));
+    }));
 
     let running = false, last = 0, raf = 0;
     const tick = (now) => {
-      const dt = Math.min(now - last, 50); // nach Tab-Wechsel nicht springen
+      const dt = Math.min(now - last, 50);
       last = now;
-      phaseTime += dt;
-      if (phase === "play") {
-        p = Math.min(1, p + dt / PLAY);
-        render();
-        if (p >= 1) { phase = "hold"; phaseTime = 0; }
-      } else if (phase === "hold") {
-        if (phaseTime >= HOLD) { phase = "fade"; phaseTime = 0; }
+      if (!started) {
+        t += dt;
+        if (t >= INTRO) { started = true; go(0); }
       } else {
-        const f = clamp(phaseTime / FADE);
-        render(1 - f);
-        if (f >= 1) { p = LOOP_FROM; phase = "play"; phaseTime = 0; render(); }
+        t += dt;
+        if (current === 1) {
+          if (pickedAt < 0) {
+            if (t >= CHIPS_AT + WAIT) pick(chips[0]);
+          } else if (t - pickedAt >= hold) go(2);
+        } else if (t >= DUR[current]) go((current + 1) % scenes.length);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -104,14 +133,14 @@ document.addEventListener("DOMContentLoaded", () => {
       else cancelAnimationFrame(raf);
     };
 
-    render();
     let visible = false;
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       setRunning(visible && !document.hidden);
-    }, { threshold: 0.3 }).observe(showcase);
+    }, { threshold: 0.3 }).observe(stage);
     document.addEventListener("visibilitychange", () => setRunning(visible && !document.hidden));
   }
+
 
   // Mobile Navigation
   const toggle = document.querySelector("[data-nav-toggle]");
@@ -159,6 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-topic]").forEach((btn) => {
     btn.addEventListener("click", () => {
       thema.value = btn.dataset.topic;
+      if (btn.dataset.hint) nachricht.placeholder = btn.dataset.hint; // passende Einstiegsfrage
       const plan = btn.closest(".plan")?.querySelector("h3")?.textContent;
       if (plan && !nachricht.value) nachricht.value = t.interest(plan);
     });
@@ -248,6 +278,51 @@ document.addEventListener("DOMContentLoaded", () => {
   const lab = document.querySelector("[data-lab]");
   if (lab && hasIO) {
     new IntersectionObserver(([e]) => lab.classList.toggle("is-offscreen", !e.isIntersecting)).observe(lab);
+  }
+
+  // Lichtband hinter den Geräten: 37 Linien, eine davon hell.
+  // Läuft nur, solange es im Bild ist; bei reduzierter Bewegung steht es still.
+  const wave = document.querySelector("[data-wave]");
+  if (wave && wave.getContext) {
+    const ctx = wave.getContext("2d");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const TAU = Math.PI * 2, COUNT = 37, BRIGHT = 22;
+    let t = 0, frame = 0, prev = 0, visible = false;
+    const draw = () => {
+      const w = wave.clientWidth, h = wave.clientHeight;
+      if (!w || !h) return;
+      const d = Math.min(devicePixelRatio || 1, 2);
+      if (wave.width !== Math.round(w * d) || wave.height !== Math.round(h * d)) {
+        wave.width = Math.round(w * d); wave.height = Math.round(h * d);
+      }
+      ctx.setTransform(d, 0, 0, d, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const y = (x, v) => h * (0.55 + 0.18 * Math.sin(TAU * x + t) + 0.065 * Math.sin(TAU * 2 * x - t * 0.7) + v * (0.045 + 0.035 * Math.cos(TAU * x - t)));
+      for (let i = 0; i < COUNT; i++) {
+        const v = (i * 2) / (COUNT - 1) - 1;
+        ctx.lineWidth = i === BRIGHT ? 1.7 : Math.max(1.2, h / 205);
+        const a = i === BRIGHT ? 0.67 : 0.028 + 0.12 * (1 - Math.abs(v)) ** 2;
+        ctx.strokeStyle = `rgba(${Math.round(54 + 38 * (v + 1))},229,${Math.round(208 - 23 * v)},${a})`;
+        ctx.beginPath();
+        for (let s = 0; s <= 200; s++) {
+          const x = s / 200;
+          s ? ctx.lineTo(w * x, y(x, v)) : ctx.moveTo(0, y(0, v));
+        }
+        ctx.stroke();
+      }
+    };
+    const tick = (now) => {
+      if (prev) t += Math.min(now - prev, 80) * 0.00031;
+      prev = now; draw();
+      frame = requestAnimationFrame(tick);
+    };
+    const update = () => {
+      cancelAnimationFrame(frame); prev = 0; draw();
+      if (!still && visible && !document.hidden) frame = requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; update(); }).observe(wave);
+    document.addEventListener("visibilitychange", update);
+    new ResizeObserver(draw).observe(wave);
   }
 
   const year = document.querySelector("[data-year]");

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Vorschau: Ideen für die Startseite</title>
+  <!-- Nur zum Anschauen, wird von build.mjs nicht veröffentlicht -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .demo-note {
+      position: sticky; top: 0; z-index: 50;
+      padding: 12px var(--gutter, 20px);
+      background: #fff6d6; color: #4a3b00; border-bottom: 1px solid #ecd98a;
+      font-size: 0.9375rem; text-align: center;
+    }
+    .demo-note strong { font-weight: 650; }
+    .demo-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-bottom: 18px; padding: 5px 12px; border-radius: 999px;
+      background: var(--brand-soft); color: var(--brand-ink);
+      font-size: 0.8125rem; font-weight: 650; letter-spacing: 0.02em;
+    }
+    .theme-dark .demo-label { color: var(--brand); }
+
+    /* ---------- Idee 1: Knappheit im Kopfbereich ---------- */
+    .mini-hero { padding: clamp(56px, 8vw, 96px) 0; text-align: center; }
+    .mini-hero h1 { max-width: 18ch; margin: 0 auto; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.02em; }
+    .mini-hero .lead { max-width: 46ch; margin: 18px auto 0; }
+    .mini-hero .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+    .slots {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 22px; padding: 7px 14px 7px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--surface);
+      font-size: 0.9375rem; font-weight: 560;
+    }
+    .slots-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+    .slots-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--brand); animation: slots-pulse 2.4s var(--ease-out) infinite; }
+    @keyframes slots-pulse { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+    .slots span:last-child { color: var(--muted); font-weight: 500; }
+
+    /* ---------- Idee 2: Ab-Preise ---------- */
+    .price-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .price {
+      display: flex; flex-direction: column;
+      padding: 28px 24px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line);
+    }
+    .price-featured { border: 1.5px solid var(--brand); box-shadow: var(--shadow); }
+    .price h3 { display: flex; align-items: center; gap: 10px; font-size: 1.125rem; }
+    .price h3 svg { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--brand); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .price-amount { margin: 22px 0 4px; font-size: clamp(2rem, 3vw, 2.5rem); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .price-amount small { font-size: 0.9375rem; font-weight: 560; color: var(--muted); letter-spacing: 0; margin-right: 4px; }
+    .price-amount em { font-style: normal; font-size: 1rem; font-weight: 560; color: var(--muted); letter-spacing: 0; }
+    .price-unit { color: var(--muted); font-size: 0.875rem; margin-bottom: 20px; }
+    .price ul { display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--ink-2); margin-bottom: 24px; }
+    .price li { padding-left: 18px; position: relative; }
+    .price li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 8px; height: 2px; border-radius: 1px; background: var(--brand); }
+    .price .btn { margin-top: auto; }
+    .price-foot { margin-top: 24px; color: var(--muted); font-size: 0.9375rem; text-align: center; }
+
+    /* ---------- Idee 3a: Termin-Demo zum Antippen ---------- */
+    .demo-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
+    .demo-split .lead { margin-top: 18px; max-width: 44ch; }
+    .demo-steps { display: grid; gap: 14px; margin-top: 28px; color: var(--ink-2); }
+    .demo-steps li { display: flex; gap: 12px; align-items: baseline; }
+    .demo-steps b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--brand); color: var(--brand); font-size: 0.8125rem; }
+
+    .phone {
+      width: min(320px, 100%); margin-inline: auto; aspect-ratio: 9 / 18.5;
+      padding: 12px; border-radius: 44px;
+      background: linear-gradient(160deg, #2a313b, #0b0f14);
+      box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 50px 80px -40px rgb(0 0 0 / 0.8);
+    }
+    .phone-screen {
+      position: relative; height: 100%; display: flex; flex-direction: column;
+      border-radius: 34px; overflow: hidden; background: #f6f8f7; color: #0e1218;
+    }
+    .phone-screen::before { content: ""; position: absolute; top: 10px; left: 50%; width: 92px; height: 26px; margin-left: -46px; border-radius: 20px; background: #0b0f14; z-index: 2; }
+    .chat-head { display: flex; align-items: center; gap: 10px; padding: 48px 18px 14px; background: #fff; border-bottom: 1px solid #e5eae8; }
+    .chat-avatar { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #0a7a68; color: #fff; font-weight: 700; }
+    .chat-head strong { display: block; font-size: 0.9375rem; }
+    .chat-head small { color: #5a626b; font-size: 0.75rem; }
+    .chat { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 16px 14px; overflow: hidden; font-size: 0.875rem; line-height: 1.4; }
+    .msg { max-width: 82%; padding: 9px 13px; border-radius: 16px; animation: msg-in 260ms var(--ease-out) both; }
+    .msg-ai { align-self: flex-start; background: #fff; border: 1px solid #e5eae8; border-bottom-left-radius: 5px; }
+    .msg-me { align-self: flex-end; background: #0a7a68; color: #fff; border-bottom-right-radius: 5px; }
+    @keyframes msg-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; animation: msg-in 260ms var(--ease-out) both; }
+    .chip {
+      min-height: 40px; padding: 0 14px; border-radius: 999px;
+      border: 1.5px solid #0a7a68; background: #fff; color: #0a7a68;
+      font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-out);
+    }
+    .chip:hover { background: #e2f5ef; }
+    .chip:active { transform: scale(0.96); }
+    .chip:focus-visible { outline: 2px solid #0a7a68; outline-offset: 2px; }
+    .typing { align-self: flex-start; display: flex; gap: 4px; padding: 12px 14px; background: #fff; border: 1px solid #e5eae8; border-radius: 16px; border-bottom-left-radius: 5px; animation: msg-in 200ms var(--ease-out) both; }
+    .typing i { width: 6px; height: 6px; border-radius: 50%; background: #8f9aa4; animation: dot 1s infinite; }
+    .typing i:nth-child(2) { animation-delay: 0.15s; } .typing i:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+    .confirm { display: flex; gap: 10px; align-items: center; align-self: stretch; padding: 12px 14px; border-radius: 14px; background: #e2f5ef; border: 1px solid #bfe6da; animation: pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .confirm svg { flex: none; width: 28px; height: 28px; }
+    .confirm strong { display: block; font-size: 0.875rem; }
+    .confirm small { color: #3a414a; font-size: 0.8125rem; }
+    @keyframes pop { from { opacity: 0; transform: scale(0.85); } }
+    .chat-reset { align-self: center; margin-top: 4px; background: none; border: 0; color: #0a7a68; font: inherit; font-size: 0.8125rem; font-weight: 600; text-decoration: underline; cursor: pointer; animation: msg-in 260ms var(--ease-out) both; }
+    .chat-input { margin: 0 12px 14px; padding: 11px 16px; border-radius: 999px; background: #fff; border: 1px solid #e5eae8; color: #5f6870; font-size: 0.8125rem; }
+
+    /* ---------- Idee 3b: Vorher / Nachher ---------- */
+    .compare { position: relative; max-width: 960px; margin: 0 auto; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); aspect-ratio: 16 / 9; user-select: none; }
+    .site { position: absolute; inset: 0; display: flex; flex-direction: column; }
+    .site-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #e9ecee; border-bottom: 1px solid #d5dadd; font-size: 0.75rem; color: #5a626b; }
+    .site-bar i { width: 9px; height: 9px; border-radius: 50%; background: #c7ccd0; }
+    .site-bar span { margin-left: 10px; padding: 4px 12px; border-radius: 6px; background: #fff; }
+
+    .site-old { background: #f2efe6; font-family: "Times New Roman", serif; color: #222; }
+    .old-head { padding: 16px 20px; background: #3b5998; color: #fff; font-size: clamp(1rem, 2vw, 1.5rem); font-weight: 700; }
+    .old-nav { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 20px; background: #dcd6c4; font-size: clamp(0.6875rem, 1.2vw, 0.875rem); color: #1a0dab; text-decoration: underline; }
+    .old-body { display: grid; grid-template-columns: 1fr 2.2fr; gap: 14px; padding: 14px 20px; font-size: clamp(0.6875rem, 1.2vw, 0.875rem); }
+    .old-side { padding: 10px; border: 1px solid #b9b19a; background: #fffdf4; }
+    .old-body p { margin-bottom: 8px; }
+    .old-blink { color: #c00; font-weight: 700; }
+    .old-counter { display: inline-block; margin-top: 6px; padding: 4px 8px; background: #000; color: #0f0; font-family: monospace; }
+
+    .site-new { background: #0e1218; color: #f1f5f4; clip-path: inset(0 0 0 var(--split, 50%)); }
+    .new-nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px; font-size: clamp(0.6875rem, 1.2vw, 0.875rem); color: #bcc5cc; }
+    .new-nav b { color: #fff; font-size: clamp(0.8125rem, 1.4vw, 1rem); }
+    .new-hero { flex: 1; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 0 26px 26px; text-align: center; background: radial-gradient(60% 70% at 50% 100%, rgb(93 245 137 / 0.16), transparent 70%); }
+    .new-title { max-width: 16ch; font-weight: 700; font-size: clamp(1.125rem, 3.2vw, 2.5rem); line-height: 1.08; letter-spacing: -0.02em; }
+    .new-hero p { color: #bcc5cc; font-size: clamp(0.6875rem, 1.3vw, 0.9375rem); }
+    .new-btn { padding: 9px 18px; border-radius: 999px; background: linear-gradient(100deg, #22d3ee, #5df589); color: #06281f; font-size: clamp(0.6875rem, 1.2vw, 0.875rem); font-weight: 700; }
+    .new-stars { color: #5df589; font-size: clamp(0.625rem, 1.1vw, 0.8125rem); }
+
+    .compare-line { position: absolute; top: 0; bottom: 0; left: var(--split, 50%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.15); pointer-events: none; }
+    .compare-knob { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; color: #0e1218; box-shadow: 0 6px 20px rgb(0 0 0 / 0.3); }
+    .compare-knob svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .compare-tag { position: absolute; bottom: 14px; padding: 6px 12px; border-radius: 6px; background: rgb(0 0 0 / 0.6); color: #fff; font-size: 0.75rem; font-weight: 650; pointer-events: none; }
+    .compare-tag.l { left: 14px; } .compare-tag.r { right: 14px; }
+    .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+    .compare:has(input:focus-visible) .compare-knob { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+    .idea-why { max-width: 640px; margin: 28px auto 0; color: var(--muted); text-align: center; font-size: 0.9375rem; }
+
+    @media (max-width: 999px) { .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 799px) { .demo-split { grid-template-columns: minmax(0, 1fr); } .compare { aspect-ratio: 4 / 3; } .old-body { grid-template-columns: 1fr; } .old-side { display: none; } }
+    @media (max-width: 559px) { .price-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .slots-dot::after, .typing i { animation: none; } .msg, .chips, .confirm, .chat-reset { animation: none; } }
+  </style>
+</head>
+<body>
+  <p class="demo-note"><strong>Vorschau, nicht live.</strong> Drei Ideen nach dem Vorbild von hookvisuals.com. Preise und Plätze sind Beispielzahlen.</p>
+
+  <main>
+    <!-- Idee 1: Knappheit -->
+    <section class="mini-hero theme-dark">
+      <div class="container">
+        <span class="demo-label">Idee 1 · Freie Plätze zeigen</span>
+        <h1>Apps und KI, die Ihrem Geschäft Arbeit abnehmen.</h1>
+        <p class="lead">Mobile Apps, KI-Lösungen und Webseiten. Ein Ansprechpartner, feste Preise.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#preise">Erstgespräch buchen</a>
+          <a class="btn btn-ghost" href="#demo">Leistungen ansehen</a>
+        </div>
+        <p class="slots"><span class="slots-dot" aria-hidden="true"></span>Noch 2 Projektplätze im Januar frei <span>· max. 3 pro Monat</span></p>
+        <p class="idea-why">Ein kleiner Hinweis unter den Buttons. Wirkt nur, wenn er stimmt, und muss jeden Monat aktualisiert werden.</p>
+      </div>
+    </section>
+
+    <!-- Idee 2: Ab-Preise -->
+    <section class="section section-tint" id="preise">
+      <div class="container">
+        <header class="section-head">
+          <span class="demo-label">Idee 2 · Ab-Preise zeigen</span>
+          <h2>Klare Preise, bevor wir sprechen.</h2>
+          <p class="lead">Die genaue Summe steht im schriftlichen Festpreis nach dem Erstgespräch.</p>
+        </header>
+
+        <div class="price-grid">
+          <article class="price">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>Webseite</h3>
+            <p class="price-amount"><small>ab</small>1.490&nbsp;€</p>
+            <p class="price-unit">einmalig</p>
+            <ul><li>Bis 5 Seiten, Design nach Ihrer Marke</li><li>Online in 2 bis 4 Wochen</li></ul>
+            <a class="btn btn-ghost btn-block" href="#preise">Anfragen</a>
+          </article>
+          <article class="price price-featured">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Mobile App</h3>
+            <p class="price-amount"><small>ab</small>4.900&nbsp;€</p>
+            <p class="price-unit">einmalig, iOS und Android</p>
+            <ul><li>Erste Version mit den Kernfunktionen</li><li>Veröffentlichung in beiden Stores</li></ul>
+            <a class="btn btn-primary btn-block" href="#preise">Anfragen</a>
+          </article>
+          <article class="price">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 12h4"/></svg>KI-Beratung</h3>
+            <p class="price-amount"><small>ab</small>690&nbsp;€</p>
+            <p class="price-unit">halbtägiger Workshop</p>
+            <ul><li>Analyse Ihrer Abläufe</li><li>Schriftliche nächste Schritte</li></ul>
+            <a class="btn btn-ghost btn-block" href="#preise">Anfragen</a>
+          </article>
+          <article class="price">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg>Betreuung</h3>
+            <p class="price-amount"><small>ab</small>39&nbsp;€<em> /Monat</em></p>
+            <p class="price-unit">monatlich kündbar</p>
+            <ul><li>Hosting in Deutschland, Backups</li><li>Updates und E-Mail-Postfächer</li></ul>
+            <a class="btn btn-ghost btn-block" href="#preise">Anfragen</a>
+          </article>
+        </div>
+        <p class="price-foot">Beispielzahlen, die echten Preise legst du fest. Als Kleinunternehmer ohne Umsatzsteuer.</p>
+      </div>
+    </section>
+
+    <!-- Idee 3a: Demo zum Antippen -->
+    <section class="section theme-dark" id="demo">
+      <div class="container demo-split">
+        <div>
+          <span class="demo-label">Idee 3 · Zum Ausprobieren</span>
+          <h2>Probieren Sie es selbst.</h2>
+          <p class="lead">So bucht ein Kunde bei „Salon Lina“ einen Termin, ohne anzurufen. Tippen Sie auf eine Uhrzeit.</p>
+          <ol class="demo-steps">
+            <li><b>1</b>Der Kunde fragt nach einem Termin.</li>
+            <li><b>2</b>Die App schlägt freie Zeiten vor.</li>
+            <li><b>3</b>Ein Tipp, und der Termin steht im Kalender.</li>
+          </ol>
+        </div>
+
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="chat-head">
+              <span class="chat-avatar" aria-hidden="true">L</span>
+              <div><strong>Salon Lina</strong><small>Termin-Assistent</small></div>
+            </div>
+            <div class="chat" data-chat aria-live="polite"></div>
+            <div class="chat-input" aria-hidden="true">Nachricht schreiben …</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Idee 3b: Vorher / Nachher -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head" style="margin-inline:auto;text-align:center">
+          <span class="demo-label">Idee 3 · Alternative</span>
+          <h2>Vorher und nachher.</h2>
+          <p class="lead">Ziehen Sie den Regler, um den Unterschied zu sehen.</p>
+        </header>
+
+        <div class="compare" data-compare>
+          <div class="site site-old" aria-hidden="true">
+            <div class="site-bar"><i></i><i></i><i></i><span>www.mueller-sanitaer.de</span></div>
+            <div class="old-head">Herzlich Willkommen bei Müller Sanitär GmbH !!!</div>
+            <div class="old-nav"><span>Startseite</span><span>Über uns</span><span>Leistungen</span><span>Galerie</span><span>Anfahrt</span><span>Gästebuch</span><span>Impressum</span></div>
+            <div class="old-body">
+              <div class="old-side">Öffnungszeiten:<br>Mo-Fr 7-16 Uhr<br><br>Tel: 089 / 123 45 67<br><span class="old-counter">Besucher: 004211</span></div>
+              <div>
+                <p class="old-blink">NEU: Jetzt auch Badsanierung!!</p>
+                <p>Wir sind ein Familienbetrieb seit 1987 und bieten Ihnen alle Leistungen rund um Heizung, Sanitär und Lüftung. Rufen Sie uns an oder schreiben Sie eine E-Mail. Diese Seite wird gerade überarbeitet.</p>
+                <p>Letzte Aktualisierung: 14.03.2014</p>
+              </div>
+            </div>
+          </div>
+          <div class="site site-new" aria-hidden="true">
+            <div class="site-bar"><i></i><i></i><i></i><span>mueller-sanitaer.de</span></div>
+            <div class="new-nav"><b>Müller Sanitär</b><span>Leistungen · Ablauf · Kontakt</span></div>
+            <div class="new-hero">
+              <p class="new-title">Ihr neues Bad in 3 Wochen. Festpreis.</p>
+              <p>Heizung und Sanitär in München, seit 1987.</p>
+              <span class="new-btn">Termin online buchen</span>
+              <span class="new-stars">★★★★★ 4,9 bei Google</span>
+            </div>
+          </div>
+          <span class="compare-line" aria-hidden="true"><span class="compare-knob"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span></span>
+          <span class="compare-tag l" aria-hidden="true">Vorher</span>
+          <span class="compare-tag r" aria-hidden="true">Nachher</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Vorher-nachher-Vergleich verschieben">
+        </div>
+        <p class="idea-why">Ausgedachtes Beispiel. Mit echten Kundenprojekten wird das später noch stärker.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Termin-Demo: Uhrzeit antippen, kurze Tipp-Pause, Bestätigung
+    const chat = document.querySelector("[data-chat]");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+    const add = (html, cls) => { const el = document.createElement("div"); if (cls) el.className = cls; el.innerHTML = html; chat.append(el); return el; };
+
+    async function start() {
+      chat.innerHTML = "";
+      add("Hast du morgen Vormittag etwas frei?", "msg msg-me");
+      await wait(500);
+      add("Gern! Diese Zeiten sind morgen frei:", "msg msg-ai");
+      const chips = add("", "chips");
+      for (const t of ["9:30", "11:00", "14:15"]) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = `${t} Uhr`;
+        b.addEventListener("click", () => book(t, chips));
+        chips.append(b);
+      }
+    }
+
+    async function book(time, chips) {
+      chips.remove();
+      add(`${time} Uhr bitte.`, "msg msg-me");
+      const typing = add("<i></i><i></i><i></i>", "typing");
+      await wait(900);
+      typing.remove();
+      add(`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#0a7a68"/><path d="M8.5 14.5l3.5 3.5 7.5-7.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>Termin bestätigt</strong><small>Morgen, ${time} Uhr · Haarschnitt</small></div>`, "confirm");
+      await wait(600);
+      const again = add("Nochmal ausprobieren", "chat-reset");
+      again.setAttribute("role", "button"); again.tabIndex = 0;
+      again.addEventListener("click", start);
+      again.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start(); } });
+    }
+    start();
+
+    // Vorher/Nachher-Regler
+    const compare = document.querySelector("[data-compare]");
+    compare.querySelector("input").addEventListener("input", (e) => compare.style.setProperty("--split", `${e.target.value}%`));
+  </script>
+</body>
+</html>

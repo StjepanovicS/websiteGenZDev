@@ -125,6 +125,13 @@ for (const name of ["stayincontact-start", "stayincontact-detail"]) {
   }
 }
 
+// Gerätebilder im Kopfbereich (durchsichtige Bildschirme bleiben erhalten)
+for (const [name, sizes] of [["laptop", [900, 1774]], ["iphone", [240, 480]]]) {
+  for (const w of sizes) {
+    await sharp(`images/${name}.png`).resize({ width: w }).webp({ quality: 85, alphaQuality: 90 }).toFile(`${OUT}/assets/${name}-${w}.webp`);
+  }
+}
+
 // Vorschaubilder fürs Teilen (LinkedIn, WhatsApp, …)
 const logoSvg = await readFile("assets/logo-mark.svg", "utf8");
 const fontFiles = hasFont ? [FONT] : [];
