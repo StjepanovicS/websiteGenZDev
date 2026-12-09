@@ -1211,7 +1211,7 @@ a:hover { text-decoration-thickness: 2px; }
   container-type: inline-size; /* Schrift und Abstände im Handy wachsen mit dem Handy */
   transition: transform 600ms var(--ease-out);
 }
-.devices[data-focus="phone"] .phone { transform: translateY(-2.5%) scale(1.03); }
+/* Auf dem PC bleiben beide Geräte ruhig stehen; nur auf dem Handy wird das iPhone groß (siehe unten). */
 .phone-screen {
   position: absolute; left: 4.85%; top: 1.97%; width: 90.4%; height: 96.05%;
   overflow: hidden; border-radius: 18.5% / 8.7%;
