@@ -1660,3 +1660,13 @@ body.theme-dark { --bg: #0b0f14; --tint: #10151c; --surface: #161c24; }
 
 /* Handy-Demo ist reine Animation: Uhrzeiten sind keine Knöpfe, nichts zum Antippen */
 .screen-chip { display: inline-grid; place-items: center; cursor: default; pointer-events: none; }
+
+/* Kein Springen beim Szenenwechsel:
+   - Erklärzeile hat immer Platz für zwei Zeilen, die Seitenhöhe bleibt gleich
+   - Browser soll die Scrollposition hier nicht nachführen
+   - Zoompunkt des Handys steht fest, nur die Größe gleitet */
+.scene-caption { min-height: 3em; line-height: 1.5; }
+.hero-stack { overflow-anchor: none; }
+@media (max-width: 639px) {
+  .phone { transform-origin: 75% 85%; will-change: transform; }
+}
