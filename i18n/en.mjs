@@ -165,6 +165,8 @@ export const pairs = [
   [`30 Minuten per Video, in München auch persönlich. Als Kleinunternehmer gemäß § 19 UStG ohne Umsatzsteuer.`, `30 minutes by video, in person in Munich. As a small business under § 19 UStG, no VAT is charged.`],
   [`Beim Senden öffnet sich Ihr E-Mail-Programm mit der fertigen Nachricht. Sie landet direkt bei mir, ich antworte innerhalb eines Werktags.`, `When you send, your email app opens with the finished message. It comes straight to me, and I reply within one working day.`],
   [`Webseiten, Apps und KI. Saša Stjepanović, München.`, `Websites, apps and AI. Saša Stjepanović, Munich.`],
+  [`3 Projekte laufen · noch 2 Plätze im Januar`, `3 projects running · 2 slots left in January`],
+  [`<!-- Kapazität: Monat und Zahl hier von Hand aktuell halten (auch unten bei Kontakt) -->`, `<!-- Capacity: keep month and number up to date by hand (also in the contact section) -->`],
 ];
 
 // Texte, die in beiden Sprachen gleich sind (Namen, Fachbegriffe)

@@ -1652,7 +1652,7 @@ body.theme-dark { --bg: #0b0f14; --tint: #10151c; --surface: #161c24; }
   .hero-stack .hero-actions { margin-top: clamp(16px, 2.6svh, 32px); }
   .hero-person { margin-top: clamp(16px, 2.6svh, 32px); }
   .devices {
-    width: min(1040px, 100%, max(540px, (75svh - 340px) / 0.47));
+    width: min(1040px, 100%, max(440px, (75svh - 400px) / 0.47));
     margin-top: clamp(18px, 3svh, 44px);
   }
   .scene-dots { margin-top: 14px; }
@@ -1687,3 +1687,17 @@ body.theme-dark { --bg: #0b0f14; --tint: #10151c; --surface: #161c24; }
 .motion .site.is-on [data-step] { animation-name: fade-in; }
 .motion .site.is-on .site-btn { animation-name: fade-in, press; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Kapazität: kleine Pille über der Überschrift und beim Kontakt */
+.slots {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 0 0 clamp(12px, 2svh, 22px); padding: 6px 14px 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font-size: 0.875rem; font-weight: 560; line-height: 1.4;
+}
+.slots-dot { position: relative; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--mint, var(--brand)); }
+.slots-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; }
+.motion .slots-dot::after { animation: slots-pulse 2.4s ease-out infinite; }
+@keyframes slots-pulse { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+.section-contact .slots { margin: 22px 0 0; }
+@media (max-width: 479px) { .slots { font-size: 0.8125rem; gap: 8px; padding-inline: 10px 12px; } }
