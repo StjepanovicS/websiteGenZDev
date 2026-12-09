@@ -1680,3 +1680,10 @@ body.theme-dark { --bg: #0b0f14; --tint: #10151c; --surface: #161c24; }
   border-radius: 16% / 7.6%;
   background: #0b1016;
 }
+
+/* Laptop-Webseite: Inhalt blendet nur ein, ohne Hoch- oder Runtergleiten.
+   Das ständige Gleiten der kleinen Elemente wirkte wie ein Wackeln des Laptops. */
+.motion .site [data-step] { transform: none; }
+.motion .site.is-on [data-step] { animation-name: fade-in; }
+.motion .site.is-on .site-btn { animation-name: fade-in, press; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
