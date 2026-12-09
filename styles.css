@@ -1670,3 +1670,13 @@ body.theme-dark { --bg: #0b0f14; --tint: #10151c; --surface: #161c24; }
 @media (max-width: 639px) {
   .phone { transform-origin: 75% 85%; will-change: transform; }
 }
+
+/* iPhone: dunkle Fläche unter dem Bildschirm, etwas größer als der Bildschirm.
+   Schließt den hauchdünnen Spalt zwischen Rahmen und Bildschirm (v. a. an den
+   Ecken), durch den sonst der Laptop durchschien. Der Rahmen liegt darüber. */
+.phone::before {
+  content: ""; position: absolute;
+  left: 3.4%; top: 1.1%; width: 93.2%; height: 97.8%;
+  border-radius: 16% / 7.6%;
+  background: #0b1016;
+}
