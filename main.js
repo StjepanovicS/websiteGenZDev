@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (showcase && motion) {
-    const INTRO = 1100;          // Geräte blenden ein, dann startet die erste Szene
+    const INTRO = 250;           // kurz nach dem Einblenden startet die erste Szene
     const DUR = [5600, 0, 6400]; // Webseite, (App: siehe unten), KI
     const CHIPS_AT = 1900;       // ab hier sind die Uhrzeiten sichtbar
     const WAIT = 1300;           // kurz zeigen, dann wählt die Demo selbst eine Uhrzeit

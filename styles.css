@@ -878,11 +878,11 @@ a:hover { text-decoration-thickness: 2px; }
 /* Hero: reine CSS-Animation ab dem ersten Frame. Wartet nicht auf JS,
    damit die Überschrift (LCP-Element) sofort gemalt wird. */
 .hero-in {
-  animation: hero-in 600ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
+  animation: hero-in 380ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
 }
 @keyframes hero-in {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(6px); }
 }
 
 /* Puls nur, solange der Hero sichtbar ist */
@@ -1701,3 +1701,6 @@ body.theme-dark { --bg: #0b0f14; --tint: #10151c; --surface: #161c24; }
 @keyframes slots-pulse { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
 .section-contact .slots { margin: 22px 0 0; }
 @media (max-width: 479px) { .slots { font-size: 0.8125rem; gap: 8px; padding-inline: 10px 12px; } }
+
+/* Text im Hero steht sofort da (kein Einblenden), nur die Geräte blenden kurz ein */
+.hero-copy .hero-in { animation: none; }

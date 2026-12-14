@@ -16,3 +16,13 @@
   Cache-Control: public, max-age=2592000
 /favicon.svg
   Cache-Control: public, max-age=2592000
+
+# Bilder und Videos: eine Woche fest im Browser, danach still im Hintergrund prüfen
+/assets/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/assets/*.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/assets/*.mp4
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/assets/*.webm
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
