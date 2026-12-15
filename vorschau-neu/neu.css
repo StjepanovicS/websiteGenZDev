@@ -89,13 +89,11 @@ section { padding: 105px 0; border-bottom: 1px solid var(--line); }
 .tabs button { min-height: 44px; margin-bottom: -1px; color: #aaaeb5; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.2s, border-color 0.2s; }
 .tabs [aria-pressed="true"] { color: var(--mint); border-color: currentColor; }
 #copy { min-height: 190px; }
-.stage { position: relative; isolation: isolate; display: grid; place-items: center; height: 640px; padding: 56px 26px 28px; overflow: hidden; border: 1px solid #ffffff12; border-radius: 24px; background: #101417; }
-.stage::before, .stage::after { content: ""; position: absolute; inset: 0; z-index: -1; transition: opacity 0.35s; }
-.stage::before { background: radial-gradient(ellipse at bottom, #293f3c, transparent 80%); }
-.stage::after { background: radial-gradient(ellipse at 50% 70%, #3b2a78, #14203f 45%, transparent 80%); opacity: 0; }
-.stage.is-app::after { opacity: 1; }
-#stage-name { position: absolute; top: 20px; left: 22px; color: #bec5c9; }
-#reset { position: absolute; top: 7px; right: 10px; min-height: 44px; padding: 0 12px; color: var(--mint); font-size: 13px; }
+/* Kein Kasten um die Demos: oben nur „Simulation · …“, darunter direkt der Inhalt */
+.stage { position: relative; display: grid; justify-items: center; padding-top: 44px; }
+#demo.split { align-items: start; }
+#stage-name { position: absolute; top: 10px; left: 2px; color: #bec5c9; }
+#reset { position: absolute; top: -2px; right: -10px; min-height: 44px; padding: 0 12px; color: var(--mint); font-size: 13px; }
 .panel { display: grid; place-items: center; width: 100%; animation: appear 0.28s ease-out; }
 @keyframes appear { from { opacity: 0; transform: translateY(6px); } }
 .stage button { transition: transform 0.15s, background-color 0.15s; }
@@ -247,7 +245,6 @@ footer .brand { margin-right: auto; color: #fff; }
   h1 { font-size: 7vw; }
   .assure { padding-inline: 0; }
   .split { gap: 4%; }
-  .stage { padding-inline: 16px; }
   .grid { gap: 20px; }
 }
 @media (max-width: 790px) {
@@ -287,7 +284,6 @@ footer .brand { margin-right: auto; color: #fff; }
   .salon div { padding: 14px; }
   .salon button { padding-inline: 10px; font-size: 13px; white-space: nowrap; }
   #copy { min-height: 128px; }
-  .stage { height: 690px; padding: 54px 12px 22px; }
   .ai { height: 610px; padding: 14px; }
   .app { height: 560px; }
   .view { height: 340px; }
