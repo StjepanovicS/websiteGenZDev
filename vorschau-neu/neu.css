@@ -302,3 +302,94 @@ footer .brand { margin-right: auto; color: #fff; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media (max-width: 480px) { .hero .btn { max-width: none; } }
 @media (max-width: 389px) { .row .btn span { display: none; } }
+
+/* Salon Lina: dunkles Salon-Design für die Website-Demo (aus Salon-Lina.zip) */
+#demo #screen .window:has(.salon) {
+  --lina-mint:#63f8c6;
+  --lina-ink:#0c0b0b;
+  --lina-text:#fffaf0;
+  background:var(--lina-ink);
+  color:var(--lina-text);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 0 0 1px #ffffff24,0 18px 40px #0004;
+  container-type:inline-size;
+}
+#demo #screen .window:has(.salon) .bar {
+  background:linear-gradient(110deg,#25292b,#1b1e20);
+  color:#d5d8da;
+  border-bottom:1px solid #ffffff0f;
+  text-align:center;
+}
+#demo #screen .window:has(.salon) .bar::before {color:#767a7b}
+#demo #screen .window .salon {
+  background:radial-gradient(ellipse at 68% 42%,#392519 0%,#19120e 38%,#0c0b0b 76%);
+  color:var(--lina-text);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  grid-template-columns:100%;
+  align-items:center;
+  text-align:left;
+  padding:0;
+}
+#demo #screen .window .salon > img {
+  position:absolute;
+  inset:0 0 0 auto;
+  width:64%;height:100%;
+  max-width:none;
+  object-fit:cover;
+  object-position:0% 50%;
+  border-radius:0;
+  filter:brightness(.91) contrast(1.06);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 20%);
+  mask-image:linear-gradient(to right,transparent,#000 20%);
+  pointer-events:none;
+  z-index:0;
+}
+#demo #screen .window .salon::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,#0b0a09b3 0%,#100c09a6 33%,transparent 55%),linear-gradient(0deg,#07060555,transparent 34%);
+}
+#demo #screen .window .salon > div {
+  z-index:2;position:relative;
+  margin:0 0 0 5.2%;padding:clamp(28px,5.4cqw,42px) 0 0;
+  width:max-content;max-width:89%;box-sizing:border-box;
+  color:var(--lina-text);
+  font:italic 400 clamp(38px,11.3cqw,84px)/.87 "Bodoni MT","Didot","Times New Roman",serif;
+  letter-spacing:-.052em;
+  text-align:left;
+}
+#demo #screen .window .salon > div::first-line {font-style:normal}
+#demo #screen .window .salon small {
+  position:absolute;left:2px;top:0;margin:0;
+  font:500 clamp(10px,2cqw,14px)/1.2 system-ui,sans-serif;
+  letter-spacing:.34em;color:#fff9ef;text-transform:uppercase;
+}
+#demo #screen .window .salon button,
+#demo #screen .window .book button {
+  display:block;
+  min-height:44px;
+  background:var(--lina-mint);color:#071912;
+  border:none;border-radius:9px;
+  font:650 clamp(14px,2.7cqw,19px)/1.25 system-ui,sans-serif;
+  letter-spacing:-.02em;
+  margin:clamp(20px,5cqw,38px) 0 0;
+  padding:12px clamp(13px,3.8cqw,30px);
+  width:max-content;max-width:100%;
+  cursor:pointer;transition:background .18s ease;
+}
+#demo #screen .window .book {
+  background:radial-gradient(ellipse at top right,#18342d,transparent 70%),#101416;
+  color:#f6faf8;text-align:center;
+}
+#demo #screen .window .book :is(p,b,#time) {color:inherit}
+#demo #screen .window .book .check {background:var(--lina-mint);color:#0a2019}
+#demo #screen .window .book .times {display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+#demo #screen .window .book button {margin:0;padding:12px clamp(10px,3cqw,20px)}
+#demo #screen .window:has(.salon) button:hover {background:#98ffdc;color:#081c15}
+#demo #screen .window:has(.salon) button:focus-visible {outline:2px solid white;outline-offset:3px}
+@container(max-width:365px){
+  #demo #screen .window .salon > img {width:62%}
+  #demo #screen .window .salon button {padding-inline:11px;font-size:13px}
+}
