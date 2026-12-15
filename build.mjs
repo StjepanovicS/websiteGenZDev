@@ -9,6 +9,7 @@
 // Aufruf: npm run build
 
 import { transform } from "esbuild";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cp, mkdir, readFile, rm, writeFile, access } from "node:fs/promises";
 import { Resvg } from "@resvg/resvg-js";
@@ -88,11 +89,52 @@ await writeFile(`${OUT}/${jsFile}`, js);
 
 const preload = hasFont ? `<link rel="preload" href="${FONT}" as="font" type="font/woff2" crossorigin>` : "";
 
-const index = (await readFile("index.html", "utf8"))
-  .replace('<link rel="stylesheet" href="styles.css">', `${preload}<style>${css}</style>`)
-  .replace('src="main.js"', `src="${jsFile}"`);
-await writeFile(`${OUT}/index.html`, minifyHtml(index));
-await writeFile(`${OUT}/en/index.html`, minifyHtml(translate(index, enPairs, enSame, "en")));
+// Startseite (neues Design) kommt aus vorschau-neu/. Die englische Fassung baut vorschau-neu/mk-en.mjs.
+// Die alte index.html, styles.css und main.js bleiben nur noch für Impressum, Datenschutz und 404 (styles.css).
+execFileSync(process.execPath, ["mk-en.mjs"], { cwd: "vorschau-neu", stdio: "inherit" });
+const NEU = "vorschau-neu";
+const neuCss = (await transform(await readFile(`${NEU}/neu.css`, "utf8"), { loader: "css", minify: true, target: ["chrome100", "safari15", "firefox100"] })).code;
+const neuJs = (await transform(await readFile(`${NEU}/neu.js`, "utf8"), { loader: "js", minify: true, target: ["es2020"] })).code;
+const neuJsFile = `neu.${hash(neuJs)}.js`;
+await writeFile(`${OUT}/${neuJsFile}`, neuJs);
+const meta = (lang) => {
+  const de = lang === "de";
+  const url = de ? `${SITE}/` : `${SITE}/en/`;
+  const desc = de
+    ? "GenZ Dev aus München: Websites, Apps für iOS und Android und KI-Automatisierung. Schriftlicher Festpreis, ein fester Ansprechpartner."
+    : "GenZ Dev from Munich: websites, iOS and Android apps and AI automation. Fixed price in writing, one personal contact.";
+  return `<meta name="description" content="${desc}">
+<link rel="canonical" href="${url}">
+<link rel="alternate" hreflang="de" href="${SITE}/">
+<link rel="alternate" hreflang="en" href="${SITE}/en/">
+<link rel="alternate" hreflang="x-default" href="${SITE}/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GenZ Dev">
+<meta property="og:locale" content="${de ? "de_DE" : "en_US"}">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${de ? "GenZ Dev – Websites, Apps und KI aus München" : "GenZ Dev – Websites, apps and AI from Munich"}">
+<meta property="og:description" content="${desc}">
+<meta property="og:image" content="${SITE}/assets/og-image${de ? "" : "-en"}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+`;
+};
+const page = (html, lang, up) =>
+  html
+    .replace('<meta name="robots" content="noindex">\n', "")
+    .replace(/<title>(Vorschau|Preview) · /, "<title>")
+    .replace("</title>\n", `</title>\n${meta(lang)}`)
+    .replace(`<link rel="stylesheet" href="${up}neu.css">`, `<style>${neuCss}</style>`)
+    .replace(`src="${up}neu.js"`, `src="${up}${neuJsFile}"`)
+    .replace(/url\(fonts\//g, `url(${up}fonts/`)
+    .replace(/"\.\.\/\.\.\/media\//g, '"../assets/')
+    .replace(/"\.\.\/\.\.\//g, '"../')
+    .replace(lang === "de" ? /"\.\.\/(?=favicon|impressum|datenschutz|stayincontact)/g : /^$/, '"');
+await writeFile(`${OUT}/index.html`, minifyHtml(page(await readFile(`${NEU}/index.html`, "utf8"), "de", "")));
+await writeFile(`${OUT}/en/index.html`, minifyHtml(page(await readFile(`${NEU}/en/index.html`, "utf8"), "en", "../")));
+for (const dir of ["img", "fonts", "media"]) await cp(`${NEU}/${dir}`, `${OUT}/${dir}`, { recursive: true });
+void enPairs; void enSame; void translate; // alte Übersetzung der früheren Startseite, nicht mehr benutzt
 
 for (const page of ["impressum.html", "datenschutz.html", "stayincontact-datenschutz.html", "stayincontact-privacy.html"]) {
   const html = (await readFile(page, "utf8")).replace('href="styles.css"', `href="${cssFile}"`);
